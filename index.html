@@ -1,0 +1,3452 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="neon_noir">
+<title>من يربح المليون - النسخة التعليمية - مهارات رقمية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-dark: #070b19;
+  --bg-card: rgba(13, 21, 39, 0.88);
+  --bg-card-hover: rgba(18, 30, 56, 0.95);
+  --primary-gold: #f5b700;
+  --primary-gold-light: #ffd700;
+  --primary-gold-dark: #c68a00;
+  --neon-cyan: #00e5ff;
+  --neon-blue: #2979ff;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --border-gold: rgba(245, 183, 0, 0.35);
+  --border-subtle: rgba(148, 163, 184, 0.2);
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --gold-gradient: linear-gradient(135deg, #ffe066 0%, #f5b700 50%, #c68a00 100%);
+  --gold-glow: 0 0 25px rgba(245, 183, 0, 0.45);
+  --cyan-glow: 0 0 20px rgba(0, 229, 255, 0.4);
+  --red-glow: 0 0 20px rgba(239, 68, 68, 0.5);
+  --green-glow: 0 0 20px rgba(16, 185, 129, 0.5);
+}
+
+- {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  line-height: 1.6;
+}
+
+/* Background Atmospheric Glow */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(245, 183, 0, 0.08), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(0, 229, 255, 0.06), transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(13, 21, 39, 0.6), transparent 80%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Golden text styling */
+.title-gold {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.title-red-neon {
+  color: #ff4757;
+  text-shadow: 0 0 10px rgba(255, 71, 87, 0.7), 0 0 20px rgba(255, 71, 87, 0.5);
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.neon-cyan-text {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 12px rgba(0, 229, 255, 0.65);
+  font-weight: 700;
+}
+
+/* ===============================
+   START SCREEN LAYOUT
+================================ */
+#start {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 24px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.trophy-badge {
+  font-size: 72px;
+  margin-bottom: 4px;
+  animation: floatAnim 3.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(245, 183, 0, 0.5));
+}
+
+#start h1 {
+  font-size: clamp(34px, 5.5vw, 56px);
+  text-align: center;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.start-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  width: 100%;
+  max-width: 720px;
+}
+
+@media (max-width: 900px) {
+  .start-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: 20px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 0 25px rgba(245, 183, 0, 0.04);
+}
+
+.panel-card h2, .panel-card h3 {
+  color: var(--primary-gold);
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.sub-tagline {
+  color: var(--primary-gold);
+  font-size: 23px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.sub-meta {
+  color: var(--text-muted);
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(7, 11, 25, 0.85);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.input-field:focus {
+  border-color: var(--primary-gold);
+  box-shadow: 0 0 12px rgba(245, 183, 0, 0.35);
+}
+
+.input-field::placeholder {
+  color: var(--text-dim);
+  font-weight: 400;
+}
+
+/* Rules Section */
+.rules-container {
+  margin-top: 20px;
+}
+
+.rules-container h3 {
+  margin-bottom: 12px;
+}
+
+.rules-list {
+  list-style: none;
+}
+
+.rules-list li {
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+  font-weight: 600;
+  font-size: 19px;
+  margin: 10px 0;
+  line-height: 1.6;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.rules-list li::before {
+  content: "•";
+  color: var(--primary-gold);
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+/* Level Toggle Buttons */
+.level-toggle-group {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.level-option {
+  flex: 1;
+  cursor: pointer;
+}
+
+.level-option input {
+  display: none;
+}
+
+.level-option span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 8px;
+  border-radius: 12px;
+  background: rgba(7, 11, 25, 0.7);
+  border: 2px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 14px;
+  transition: all 0.25s ease;
+  user-select: none;
+}
+
+.level-option input:checked + span {
+  border-color: var(--primary-gold);
+  color: var(--primary-gold);
+  background: rgba(245, 183, 0, 0.12);
+  box-shadow: 0 0 16px rgba(245, 183, 0, 0.25);
+}
+
+/* Units Accordion / Grid */
+.units-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.unit-card {
+  border: 1px solid var(--border-gold);
+  border-radius: 14px;
+  background: rgba(7, 11, 25, 0.6);
+  overflow: hidden;
+  transition: border-color 0.25s;
+}
+
+.unit-header-btn {
+  width: 100%;
+  padding: 14px 18px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text-main);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.2s;
+  text-align: right;
+}
+
+.unit-header-btn:hover {
+  background: rgba(245, 183, 0, 0.08);
+}
+
+.unit-header-btn .arrow {
+  color: var(--primary-gold);
+  font-size: 14px;
+  transition: transform 0.3s ease;
+}
+
+.unit-card.open .unit-header-btn .arrow {
+  transform: rotate(180deg);
+}
+
+.lessons-list {
+  display: none;
+  padding: 10px 14px 16px;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(4, 7, 18, 0.85);
+  flex-direction: column;
+  gap: 8px;
+}
+
+.unit-card.open .lessons-list {
+  display: flex;
+}
+
+.lesson-btn {
+  width: 100%;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, rgba(245, 183, 0, 0.15) 0%, rgba(245, 183, 0, 0.05) 100%);
+  border: 1px solid var(--border-gold);
+  border-radius: 10px;
+  color: var(--text-main);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.2s ease;
+  text-align: right;
+}
+
+.lesson-btn:hover {
+  background: var(--gold-gradient);
+  color: #070b19;
+  transform: translateX(-4px);
+  box-shadow: var(--gold-glow);
+}
+
+.lesson-badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  color: inherit;
+}
+
+/* Credits Box */
+.credits-box {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.social-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-decoration: none;
+}
+
+.social-btn:hover {
+  background: var(--neon-cyan);
+  color: #070b19;
+  transform: translateY(-2px);
+  box-shadow: var(--cyan-glow);
+}
+
+.social-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ===============================
+   GAME SCREEN (DESKTOP DEFAULT)
+================================ */
+#game {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 16px 20px 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.game-top-bar {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.3fr;
+  align-items: center;
+  gap: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: 18px;
+  padding: 12px 20px;
+  margin-bottom: 16px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.top-bar-right {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.student-greeting {
+  font-size: 19px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.nav-actions-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.nav-btn-mini {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.nav-btn-mini:hover {
+  background: rgba(245, 183, 0, 0.2);
+  border-color: var(--primary-gold);
+  color: var(--primary-gold-light);
+  transform: translateY(-1px);
+}
+
+.btn-danger-outline {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: var(--danger);
+  color: #ff7675;
+}
+
+.btn-danger-outline:hover {
+  background: var(--danger) !important;
+  color: #fff !important;
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+}
+
+.top-bar-center {
+  text-align: center;
+}
+
+.top-bar-center h1 {
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.lifelines-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lifelines-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary-gold);
+  white-space: nowrap;
+}
+
+.lifeline-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  background: rgba(240, 248, 255, 0.85);
+  color: #070b19;
+  cursor: pointer;
+  border: 2px solid #ffffff; 
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.lifeline-btn:hover:not(:disabled) {
+  background: var(--gold-gradient);
+  transform: scale(1.1);
+  box-shadow: var(--gold-glow);
+  border-color: var(--primary-gold);
+}
+
+.lifeline-btn:disabled {
+  opacity: 0.35;
+  filter: grayscale(1);
+  cursor: not-allowed;
+  border-color: var(--border-subtle);
+  background: rgba(200, 200, 200, 0.3);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.timer-widget {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: conic-gradient(var(--primary-gold) var(--p, 100%), #1c2744 0);
+  transition: background 0.15s linear;
+  box-shadow: 0 0 15px rgba(245, 183, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.timer-widget.low {
+  background: conic-gradient(var(--danger) var(--p, 100%), #1c2744 0);
+  animation: pulseRed 0.6s infinite;
+  box-shadow: var(--red-glow);
+}
+
+.timer-inner {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--bg-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--text-main);
+}
+
+.lesson-ribbon {
+  background: rgba(13, 21, 39, 0.95);
+  border: 1px solid var(--border-gold);
+  border-radius: 12px;
+  padding: 10px 20px;
+  text-align: center;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5);
+  flex-wrap: wrap;
+}
+
+.lesson-ribbon-title {
+  color: var(--primary-gold);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.lesson-ribbon-unit {
+  background: rgba(245, 183, 0, 0.15);
+  border: 1px solid var(--border-gold);
+  color: var(--primary-gold-light);
+  font-size: 13px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 24px;
+}
+
+.qbox-container {
+  background: linear-gradient(180deg, #1e2b4d 0%, #0f172a 100%);
+  border: 2px solid var(--primary-gold);
+  border-radius: 20px;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: var(--gold-glow), inset 0 0 40px rgba(0, 0, 0, 0.5);
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.qbox-meta {
+  color: var(--neon-cyan);
+  font-size: 18px; 
+  font-weight: 800;
+  margin-bottom: 12px;
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.5);
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 8px;
+  background: rgba(0, 229, 255, 0.08);
+  border: 1px solid rgba(0, 229, 255, 0.25);
+}
+
+.qbox-text {
+  font-size: clamp(20px, 2.5vw, 28px);
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--text-main);
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.answers-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.answers-grid.two-options {
+  grid-template-columns: 1fr 1fr;
+}
+
+.ans-btn {
+  font-family: inherit;
+  color: var(--text-main);
+  font-size: 18px;
+  font-weight: 700;
+  padding: 16px 28px;
+  cursor: pointer;
+  text-align: right;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #18223c 0%, #0d1527 100%);
+  border: 2px solid var(--border-gold);
+  transition: all 0.2s ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.ans-btn .letter-badge {
+  color: var(--primary-gold);
+  font-weight: 900;
+  margin-left: 12px;
+  font-size: 20px;
+  min-width: 28px;
+  display: inline-block;
+}
+
+.ans-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #24335a 0%, #16223e 100%);
+  border-color: var(--primary-gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(245, 183, 0, 0.25);
+}
+
+.ans-btn:disabled {
+  cursor: not-allowed;
+}
+
+.ans-btn.selected {
+  background: linear-gradient(180deg, #d97706 0%, #b45309 100%) !important;
+  border-color: #fbbf24 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 20px rgba(217, 119, 6, 0.7) !important;
+}
+
+.ans-btn.correct {
+  background: linear-gradient(180deg, #059669 0%, #047857 100%) !important;
+  border-color: #34d399 !important;
+  color: #ffffff !important;
+  box-shadow: var(--green-glow) !important;
+  animation: pulseGreen 0.6s infinite;
+}
+
+.ans-btn.wrong {
+  background: linear-gradient(180deg, #dc2626 0%, #b91c1c 100%) !important;
+  border-color: #f87171 !important;
+  color: #ffffff !important;
+  box-shadow: var(--red-glow) !important;
+  animation: shake 0.5s ease-in-out;
+}
+
+.ans-btn.gone {
+  opacity: 0.15 !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.bomb-smoke {
+  animation: explodeOut 0.7s forwards ease-out;
+}
+
+.ladder-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: 18px;
+  padding: 18px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+}
+
+.ladder-card h3 {
+  color: var(--primary-gold);
+  font-size: 18px;
+  text-align: center;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 8px;
+}
+
+.ladder-list {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 5px;
+  list-style: none;
+}
+
+.ladder-step {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: all 0.25s;
+  border: 1px solid transparent;
+}
+
+.ladder-step.ms {
+  border-color: var(--primary-gold);
+  color: var(--primary-gold-light);
+  background: rgba(245, 183, 0, 0.08);
+}
+
+.ladder-step.ms::after {
+  content: "★ محطة آمنة";
+  font-size: 10px;
+  color: var(--primary-gold);
+  margin-right: 6px;
+}
+
+.ladder-step.passed {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.ladder-step.cur {
+  background: var(--gold-gradient);
+  color: #070b19;
+  box-shadow: var(--gold-glow);
+  transform: scale(1.04);
+  font-weight: 900;
+}
+
+/* ===============================
+   MODALS AND DIALOGS
+================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 7, 18, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.modal-content {
+  background: var(--bg-card);
+  border: 2px solid var(--primary-gold);
+  border-radius: 24px;
+  padding: 32px 28px;
+  max-width: 620px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--gold-glow), 0 10px 40px rgba(0, 0, 0, 0.7);
+  position: relative;
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-icon {
+  font-size: 64px;
+  margin-bottom: 12px;
+}
+
+.modal-title {
+  color: var(--primary-gold);
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.modal-text {
+  color: var(--text-muted);
+  font-size: 16px;
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+/* Audience Poll Chart */
+.bars-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 190px;
+  margin: 20px 0 24px;
+  background: rgba(7, 11, 25, 0.6);
+  border-radius: 12px;
+  padding: 16px 8px 10px;
+}
+
+.bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  width: 50px;
+}
+
+.bar-val {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.bar-fill {
+  width: 100%;
+  background: var(--gold-gradient);
+  border-radius: 6px 6px 0 0;
+  transition: height 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 10px rgba(245, 183, 0, 0.4);
+}
+
+.bar-label {
+  color: var(--primary-gold);
+  font-weight: 800;
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+/* Interactive Action Buttons */
+.actions-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn-action {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-action:hover {
+  transform: translateY(-2px);
+}
+
+.btn-gold {
+  background: var(--gold-gradient);
+  color: #070b19;
+  box-shadow: 0 4px 15px rgba(245, 183, 0, 0.35);
+}
+
+.btn-gold:hover {
+  box-shadow: var(--gold-glow);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
+}
+
+.btn-success:hover {
+  box-shadow: var(--green-glow);
+}
+
+.btn-print {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(14, 165, 233, 0.35);
+}
+
+.btn-print:hover {
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.6);
+}
+
+.btn-outline {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--text-muted);
+}
+
+/* ===============================
+   CERTIFICATE SHEET DESIGN (Preview Modal Styling)
+================================ */
+#printableCertificate {
+  display: none; 
+}
+
+/* When viewing in modal preview */
+.cert-preview-card {
+  position: relative;
+  text-align: center;
+  margin-bottom: 20px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 10px;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.cert-page {
+  margin-bottom: 24px;
+}
+.cert-page:last-child {
+  margin-bottom: 0;
+}
+
+.cert-inner-wrapper {
+  background: #fffdf9;
+  color: #0c182a;
+  border: 6px double #b8860b;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  min-height: 500px;
+}
+.cert-inner-wrapper * {
+  color: #0c182a;
+}
+
+.cert-header-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid #b8860b;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.cert-header-right {
+  text-align: right;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.cert-header-center {
+  text-align: center;
+}
+
+.cert-header-left {
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.cert-body {
+  line-height: 1.8;
+}
+
+.emblem {
+  font-size: 38px;
+  margin-bottom: 2px;
+}
+
+.cert-main-title {
+  font-size: 24px;
+  color: #92400e;
+  font-weight: 900;
+  margin-bottom: 5px;
+}
+
+.cert-recipient-intro {
+  font-size: 17px;
+  color: #475569;
+}
+
+.cert-student-name {
+  font-size: 32px;
+  font-weight: 900;
+  color: #92400e;
+  margin: 10px 0;
+  padding: 6px 16px;
+  border-bottom: 2px dashed #b8860b;
+  display: inline-block;
+}
+
+.cert-class-tag {
+  font-size: 17px;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 12px;
+}
+
+.cert-details-text {
+  font-size: 17px;
+  color: #1e293b;
+  margin-bottom: 16px;
+}
+
+/* Cumulative lessons completed table inside certificate */
+.cert-lessons-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 14px;
+}
+
+.cert-lessons-table th, .cert-lessons-table td {
+  border: 1px solid #cbd5e1;
+  padding: 8px 12px;
+  text-align: center;
+}
+
+.cert-lessons-table th {
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 800;
+}
+
+.cert-footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.cert-signature-box {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.cert-stamp {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 2px dashed #b8860b;
+  margin: 4px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #b8860b;
+  font-weight: 800;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ===============================
+   KEYFRAME ANIMATIONS
+================================ */
+@keyframes floatAnim {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulseRed {
+  0%, 100% { box-shadow: 0 0 10px rgba(239, 68, 68, 0.5); }
+  50% { box-shadow: 0 0 25px rgba(239, 68, 68, 0.9); }
+}
+
+@keyframes pulseGreen {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes explodeOut {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15) rotate(4deg); opacity: 0.8; filter: brightness(2); }
+  100% { transform: scale(0.9); opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS FIX (CRUCIAL)
+========================================= */
+@media (max-width: 900px) {
+  .game-layout {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .game-top-bar {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    padding: 16px !important;
+  }
+  
+  /* ترتيب العناصر من الأعلى للأسفل */
+  .top-bar-right {
+    order: 1 !important; /* بيانات الطالب والأزرار */
+    width: 100% !important;
+    align-items: center !important;
+  }
+  
+  .top-bar-left {
+    order: 2 !important; /* وسائل المساعدة والمؤقت */
+    width: 100% !important;
+    justify-content: center !important;
+    flex-direction: column !important; /* وضع المؤقت فوق أزرار المساعدة */
+    gap: 14px !important;
+  }
+  
+  .top-bar-center {
+    order: 3 !important; /* عنوان اللعبة */
+    margin-top: 10px !important;
+  }
+
+  /* إجبار الأزرار على الالتفاف وعدم الخروج من الشاشة */
+  .nav-actions-row {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    width: 100% !important;
+  }
+
+  .lifelines-wrapper {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    width: 100% !important;
+  }
+
+  /* تصغير الخطوط والعناصر قليلاً لتناسب الشاشات الصغيرة */
+  .student-greeting {
+    white-space: normal !important;
+    text-align: center !important;
+    justify-content: center !important;
+    font-size: clamp(16px, 4vw, 19px) !important;
+    flex-wrap: wrap !important;
+  }
+  
+  .nav-btn-mini {
+    font-size: clamp(12px, 3vw, 14px) !important;
+    padding: 8px 12px !important;
+  }
+  
+  .lifeline-btn {
+    width: clamp(45px, 12vw, 55px) !important;
+    height: clamp(45px, 12vw, 55px) !important;
+    font-size: clamp(18px, 5vw, 22px) !important;
+  }
+
+  .timer-widget {
+    width: clamp(55px, 15vw, 70px) !important;
+    height: clamp(55px, 15vw, 70px) !important;
+  }
+  
+  .timer-inner {
+    font-size: clamp(18px, 5vw, 24px) !important;
+    width: calc(100% - 8px) !important;
+    height: calc(100% - 8px) !important;
+  }
+
+  .answers-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ans-btn {
+    font-size: clamp(14px, 4vw, 18px) !important;
+    padding: 14px 45px 14px 18px !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+
+  .ans-btn .letter-badge {
+    position: absolute;
+    right: 15px;
+  }
+}
+
+/* =========================================
+   PERFECT PRINT MEDIA QUERIES (Multi-page Fix)
+========================================= */
+@page {
+  size: A4 portrait;
+  margin: 0 !important; /* إزالة هوامش المتصفح الافتراضية للتحكم الكامل */
+}
+
+@media print {
+  /* إخفاء كل شيء باستثناء الشهادة */
+  body::before, #start, #game, .modal-overlay:not(#certModal), .no-print, button, .btn-action, .social-links, .tools, .ladder-card, header, .nav-actions-row {
+    display: none !important;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+  }
+
+  #printableCertificate {
+    display: block !important; 
+    visibility: visible !important;
+    position: relative !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* تقييد صارم للمقاسات ليمنع انكسار الصندوق للورقة الثانية */
+  .cert-page {
+    width: 100% !important;
+    height: 270mm !important; /* هذا الارتفاع آمن تماماً داخل ورقة A4 */
+    page-break-after: always !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    display: block !important;
+  }
+
+  .cert-page:last-child {
+    page-break-after: auto !important;
+  }
+
+  .cert-inner-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100% !important; /* تعبئة المساحة المتاحة فقط */
+    border: 8px double #b8860b !important;
+    border-radius: 0 !important;
+    padding: 25px !important;
+    background: #fffdf9 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important; /* منع أي امتداد خارج الإطار */
+  }
+
+  .cert-header-grid {
+    display: flex !important;
+    justify-content: space-between !important;
+    border-bottom: 2px solid #b8860b !important;
+    padding-bottom: 15px !important; 
+    margin-bottom: 30px !important; 
+    flex-shrink: 0 !important;
+  }
+
+  .cert-body {
+    flex-grow: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+
+  #printableCertificate * {
+    visibility: visible !important;
+    color: #0c182a !important;
+  }
+
+  .cert-header-right, .cert-header-left {
+    font-size: 17px !important;
+  }
+
+  .cert-main-title {
+    font-size: 28px !important;
+  }
+  
+  .cert-recipient-intro {
+    font-size: 19px !important;
+  }
+
+  .cert-student-name {
+    color: #78350f !important;
+    border-bottom: 2px dashed #b8860b !important;
+    font-size: 40px !important;
+    margin: 10px 0 !important;
+  }
+
+  .cert-class-tag, .cert-details-text {
+    font-size: 19px !important;
+  }
+
+  .cert-lessons-table {
+    margin: 15px auto !important;
+    width: 100% !important;
+    font-size: 16px !important;
+    border-collapse: collapse !important;
+    table-layout: fixed !important;
+  }
+
+  .cert-lessons-table th, .cert-lessons-table td {
+    padding: 8px !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  .cert-lessons-table tr {
+    page-break-inside: avoid !important;
+  }
+
+  .cert-lessons-table th {
+    background-color: #fef3c7 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-size: 17px !important;
+  }
+
+  .cert-footer-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr 1fr !important;
+    margin-top: 20px !important;
+    flex-shrink: 0 !important;
+  }
+  
+  .cert-signature-box {
+    font-size: 18px !important;
+  }
+
+  .cert-stamp {
+    width: 120px !important;
+    height: 120px !important;
+    font-size: 16px !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Exit button exclusively on start screen -->
+<div id="startExitBtn" style="position: absolute; top: 16px; left: 16px; z-index: 10;">
+  <button class="nav-btn-mini btn-danger-outline" style="padding: 8px 16px; font-size: 14px;" onclick="exitApplication()" title="خروج من اللعبة">🚪 خروج</button>
+</div>
+
+<!-- ===============================
+     START SCREEN
+================================ -->
+<section id="start">
+  <div class="trophy-badge">🏆</div>
+  <h1 class="title-gold">من يربح المليون</h1>
+  <p class="sub-tagline">مراجعة دروس مادة المهارات الرقمية</p>
+  <p class="sub-meta">الصف الرابع - الفصل الأول</p>
+
+  <div class="start-grid">
+    <!-- MAIN PANEL: Student Info, Level, Units Picker, Rules & Credits -->
+    <div class="panel-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 style="margin-bottom:0;">بيانات الطالب واختيار الدرس</h3>
+        <button class="nav-btn-mini btn-outline" style="border-color: var(--danger); color: var(--danger); font-size:13px; padding:6px 10px;" onclick="resetPlayer()" title="مسح بيانات الطالب الحالي للبدء من جديد">🔄 لاعب جديد</button>
+      </div>
+      <input type="text" id="studentName" placeholder="اكتب اسمك الثلاثي" class="input-field">
+      <input type="text" id="studentClass" placeholder="الصف الدراسي (مثال: رابع / 1)" class="input-field">
+
+      <!-- Level Selection -->
+      <div class="level-toggle-group">
+        <label class="level-option">
+          <input type="radio" name="gameLevel" value="beginner" onchange="setLevel('beginner')">
+          <span>🌱 مبتدئ (بدون مؤقت)</span>
+        </label>
+        <label class="level-option">
+          <input type="radio" name="gameLevel" value="advanced" checked onchange="setLevel('advanced')">
+          <span>⚡ متقدم (بمؤقت 30ث)</span>
+        </label>
+      </div>
+
+      <!-- Units & Lessons Selection Accordion -->
+      <div class="units-container">
+        <!-- Unit 1 -->
+        <div class="unit-card open" id="unitCard1">
+          <button class="unit-header-btn" onclick="toggleUnitAccordion(1)">
+            <span>📁 الوحدة الأولى: تعلم الأساسيات</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="lessons-list">
+            <button class="lesson-btn" onclick="selectLesson('1.1')">
+              <span>📖 الدرس 1: الحاسب</span>
+              <span class="lesson-badge">15 سؤالاً</span>
+            </button>
+            <button class="lesson-btn" onclick="selectLesson('1.2')">
+              <span>📖 الدرس 2: سطح المكتب</span>
+              <span class="lesson-badge">15 سؤالاً</span>
+            </button>
+            <button class="lesson-btn" onclick="selectLesson('1.3')">
+              <span>📖 الدرس 3: إعدادات جهاز الحاسب</span>
+              <span class="lesson-badge">15 سؤالاً</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Unit 2 -->
+        <div class="unit-card" id="unitCard2">
+          <button class="unit-header-btn" onclick="toggleUnitAccordion(2)">
+            <span>📁 الوحدة الثانية: العمل على النص</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="lessons-list">
+            <button class="lesson-btn" onclick="selectLesson('2.1')">
+              <span>📖 الدرس 1: لوحة المفاتيح</span>
+              <span class="lesson-badge">15 سؤالاً</span>
+            </button>
+            <button class="lesson-btn" onclick="selectLesson('2.2')">
+              <span>📖 الدرس 2: تحرير النص</span>
+              <span class="lesson-badge">15 سؤالاً</span>
+            </button>
+            <button class="lesson-btn" onclick="selectLesson('2.3')">
+              <span>📖 الدرس 3: تنسيق النص</span>
+              <span class="lesson-badge">15 سؤالاً</span>
+            </button>
+            <button class="lesson-btn" onclick="selectLesson('2.4')">
+              <span>📖 الدرس 4: تنسيق الفقرة</span>
+              <span class="lesson-badge">15 سؤالاً</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Unit 3 -->
+        <div class="unit-card" id="unitCard3">
+          <button class="unit-header-btn" onclick="toggleUnitAccordion(3)">
+            <span>📁 الوحدة الثالثة: عالمي المتصل</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="lessons-list">
+            <button class="lesson-btn" onclick="selectLesson('3.1')">
+              <span>📖 الدرس 1: الموقع الإلكتروني</span>
+              <span class="lesson-badge">15 سؤالاً</span>
+            </button>
+            <button class="lesson-btn" onclick="selectLesson('3.2')">
+              <span>📖 الدرس 2: البحث في الإنترنت</span>
+              <span class="lesson-badge">15 سؤالاً</span>
+            </button>
+            <button class="lesson-btn" onclick="selectLesson('3.3')">
+              <span>📖 الدرس 3: مصادر المعلومات</span>
+              <span class="lesson-badge">15 سؤالاً</span>
+            </button>
+            <button class="lesson-btn" onclick="selectLesson('3.4')">
+              <span>📖 الدرس 4: السلامة على الإنترنت</span>
+              <span class="lesson-badge">15 سؤالاً</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Unit 4 -->
+        <div class="unit-card" id="unitCard4">
+          <button class="unit-header-btn" onclick="toggleUnitAccordion(4)">
+            <span>📁 الوحدة الرابعة: العمل مع البرمجة باستخدام سكراتش</span>
+            <span class="arrow">▼</span>
+          </button>
+          <div class="lessons-list">
+            <button class="lesson-btn" onclick="selectLesson('4.1')">
+              <span>📖 الدرس 1: أساسيات سكراتش</span>
+              <span class="lesson-badge">15 سؤالاً</span>
+            </button>
+            <button class="lesson-btn" onclick="selectLesson('4.2')">
+              <span>📖 الدرس 2: استخدام اللبنات البرمجية</span>
+              <span class="lesson-badge">15 سؤالاً</span>
+            </button>
+            <button class="lesson-btn" onclick="selectLesson('4.3')">
+              <span>📖 الدرس 3: التكرارات في سكراتش</span>
+              <span class="lesson-badge">15 سؤالاً</span>
+            </button>
+            <button class="lesson-btn" onclick="selectLesson('4.4')">
+              <span>📖 الدرس 4: الرسم بواسطة سكراتش</span>
+              <span class="lesson-badge">15 سؤالاً</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preview Certificate Button (if student already completed any lesson) -->
+      <div id="prevCertBox" class="hidden" style="margin-top: 14px; text-align: center;">
+        <button class="btn-action btn-print" style="width: 100%; justify-content: center;" onclick="showSavedCertificate()">
+          🖨️ عرض وطباعة شهادة إنجازاتي السابقة
+        </button>
+      </div>
+
+      <!-- Rules Section -->
+      <div class="rules-container">
+        <h3>قواعد اللعبة</h3>
+        <ul class="rules-list">
+          <li>اختر الوحدة والدرس الذي ترغب بمراجعته من القائمة.</li>
+          <li>30 ثانية للإجابة على كل سؤال (في المستوى المتقدم).</li>
+          <li>5 وسائل مساعدة: 50:50، اتصال بصديق، استطلاع الجمهور، إيقاف المؤقت، وفزعة 💣.</li>
+          <li>المحطات الآمنة: السؤال 5 والسؤال 10.</li>
+          <li>يفضل اللعب بوضع ملء الشاشة ، اضغط F11 لتكبير العرض في المتصفح.</li>
+          <li>تستطيع طباعة شهادتك المعتمدة عند نهاية كل درس أو وحدة تجتازها بنجاح.</li>
+        </ul>
+      </div>
+
+      <!-- Credits Box -->
+      <div class="credits-box">
+        <div style="font-family: inherit; color: var(--neon-blue); text-shadow: 0 0 10px rgba(41, 121, 255, 0.7); margin-bottom: 12px; font-weight: 700; line-height: 1.6;">
+          <div id="creditTeacherName" style="font-size: 20px;">تصميم المعلم: غزي بن مساعد الغزي</div>
+          <div style="font-size: 16px;">إدارة التعليم بالرياض</div>
+          <div style="font-size: 16px;">مدرسة تحفيظ القرآن الابتدائية</div>
+        </div>
+        <div class="social-links">
+          <a href="https://wa.me/966554455697" target="_blank" class="social-btn" title="واتساب">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          </a>
+          <a href="https://t.me/aboabdallah11" target="_blank" class="social-btn" title="تليجرام">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </a>
+          <a href="mailto:alghazee@hotmail.com" class="social-btn" title="البريد الإلكتروني">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          </a>
+          <a href="https://salla.sa/digi_learn" target="_blank" class="social-btn" title="المتجر">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===============================
+     GAMEPLAY SCREEN
+================================ -->
+<section id="game" class="hidden">
+  <!-- Top Navigation & Control Bar -->
+  <header class="game-top-bar">
+    <!-- Right side: Student Welcome & Navigation Controls -->
+    <div class="top-bar-right">
+      <div class="student-greeting">
+        <span id="greetingPrefix">مرحباً بمبرمج المستقبل:</span>
+        <span id="gameStudentName" class="neon-cyan-text">طالب المستقبل</span>
+      </div>
+      <div class="nav-actions-row">
+        <button class="nav-btn-mini btn-danger-outline" onclick="exitApplication()" title="خروج من اللعبة">🚪 خروج</button>
+        <button class="nav-btn-mini" onclick="confirmExitGame()" title="العودة لقائمة الدروس">🏠 القائمة</button>
+        <button class="nav-btn-mini" onclick="confirmRestartLesson()" title="إعادة محاولة هذا الدرس">🔄 إعادة</button>
+        <button class="nav-btn-mini" id="soundToggleBtn" onclick="toggleSound()" title="كتم أو تشغيل المؤثرات الصوتية">🔊 الصوت</button>
+        <button class="nav-btn-mini" onclick="toggleFullscreen()" title="وضع ملء الشاشة (F11)">⛶ ملء الشاشة</button>
+      </div>
+    </div>
+
+    <!-- Center: Game Title (Neon Red) -->
+    <div class="top-bar-center">
+      <h1 class="title-red-neon">من يربح المليون</h1>
+    </div>
+
+    <!-- Left side: Lifelines & Timer -->
+    <div class="top-bar-left">
+      <div class="lifelines-wrapper">
+        <span class="lifelines-label">أزرار المساعدة</span>
+        <button class="lifeline-btn" id="l50" onclick="useFiftyFifty()" title="حذف إجابتين (50:50)" disabled>50:50</button>
+        <button class="lifeline-btn" id="lph" onclick="usePhoneAFriend()" title="اتصال بصديق" disabled>📞</button>
+        <button class="lifeline-btn" id="lau" onclick="useAudiencePoll()" title="استطلاع الجمهور" disabled>👥</button>
+        <button class="lifeline-btn" id="lstop" onclick="usePauseTimer()" title="إيقاف المؤقت لسؤال واحد" disabled>⏸️</button>
+        <button class="lifeline-btn" id="lbomb" onclick="useFazaaBomb()" title="فزعة: تفجير الإجابات الخاطئة واختيار الحل الصحيح" disabled>💣</button>
+      </div>
+
+      <!-- Conic Animated Timer (Hidden in beginner mode) -->
+      <div class="timer-widget" id="timerWidget">
+        <div class="timer-inner" id="timerNum">30</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Lesson Title Ribbon -->
+  <div class="lesson-ribbon">
+    <span class="lesson-ribbon-unit" id="ribbonUnitBadge">الوحدة الأولى</span>
+    <span class="lesson-ribbon-title" id="ribbonLessonTitle">الدرس الأول : الحاسب</span>
+  </div>
+
+  <!-- Game Main Area -->
+  <div class="game-layout">
+    <!-- Left: Question & Answers -->
+    <div>
+      <div class="qbox-container" id="qbox">
+        <div class="qbox-meta" id="qnumText">السؤال 1 من 15</div>
+        <div class="qbox-text" id="qtext">نص السؤال يظهر هنا...</div>
+      </div>
+      <div class="answers-grid" id="answersContainer">
+        <!-- Injected dynamically -->
+      </div>
+      <!-- حاوية زر الانتقال للمرحلة التالية تظهر أسفل الأسئلة بعد انتهاء الدرس -->
+      <div id="nextStageContainer" class="hidden" style="margin-top: 24px; display: flex; justify-content: center; width: 100%;">
+      </div>
+    </div>
+
+    <!-- Right: Prize Ladder -->
+    <div class="ladder-card">
+      <h3>سلم الجوائز والنقاط</h3>
+      <ul class="ladder-list" id="ladderList">
+        <!-- Injected dynamically -->
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===============================
+     MODAL DIALOG CONTAINER
+================================ -->
+<div class="modal-overlay hidden" id="gameModal" style="z-index: 9999;">
+  <div class="modal-content" id="modalBox">
+    <!-- Injected dynamically -->
+  </div>
+</div>
+
+<!-- ===============================
+     STANDALONE PRINTABLE CERTIFICATE
+     (Used for window.print() output)
+================================ -->
+<div id="printableCertificate">
+  <!-- يتم حقن صفحات الشهادة ديناميكياً هنا عن طريق الجافاسكريبت لتكوين صفحات متعددة -->
+</div>
+
+<script>
+/* =====================================================================
+   WHO WILL WIN THE MILLION - COMPLETE EDUCATIONAL SYSTEM
+   ===================================================================== */
+
+// Web Audio API Sound Synthesizer (Zero External Assets, 100% Reliable Offline)
+let audioCtx = null;
+let soundEnabled = true;
+
+function initAudio() {
+  if (!audioCtx) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (AudioContextClass) {
+      audioCtx = new AudioContextClass();
+    }
+  }
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+}
+
+function playTickSound() {
+  if (!soundEnabled) return;
+  initAudio();
+  if (!audioCtx) return;
+  try {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(900, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.04);
+  } catch(e){}
+}
+
+function playSelectSound() {
+  if (!soundEnabled) return;
+  initAudio();
+  if (!audioCtx) return;
+  try {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(520, audioCtx.currentTime + 0.1);
+    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.12);
+  } catch(e){}
+}
+
+function playCorrectSound() {
+  if (!soundEnabled) return;
+  initAudio();
+  if (!audioCtx) return;
+  try {
+    const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+    notes.forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      const startTime = audioCtx.currentTime + idx * 0.09;
+      osc.frequency.setValueAtTime(freq, startTime);
+      gain.gain.setValueAtTime(0.15, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.35);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + 0.35);
+    });
+  } catch(e){}
+}
+
+// صوت الخطأ الاحترافي (Buzzer)
+function playWrongSound() {
+  if (!soundEnabled) return;
+  initAudio();
+  if (!audioCtx) return;
+  try {
+    const osc1 = audioCtx.createOscillator();
+    const osc2 = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    
+    osc1.type = 'square';
+    osc2.type = 'square';
+    
+    // نغمة تنافرية (Buzzer effect)
+    osc1.frequency.setValueAtTime(150, audioCtx.currentTime);
+    osc2.frequency.setValueAtTime(160, audioCtx.currentTime);
+    
+    // انخفاض التردد
+    osc1.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.5);
+    osc2.frequency.exponentialRampToValueAtTime(105, audioCtx.currentTime + 0.5);
+    
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+    
+    osc1.connect(gain);
+    osc2.connect(gain);
+    gain.connect(audioCtx.destination);
+    
+    osc1.start(); osc2.start();
+    osc1.stop(audioCtx.currentTime + 0.5); osc2.stop(audioCtx.currentTime + 0.5);
+  } catch(e){}
+}
+
+function playBombSound() {
+  if (!soundEnabled) return;
+  initAudio();
+  if (!audioCtx) return;
+  try {
+    const bufferSize = audioCtx.sampleRate * 0.6;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+    }
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = buffer;
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(800, audioCtx.currentTime);
+    filter.frequency.linearRampToValueAtTime(80, audioCtx.currentTime + 0.5);
+    const gain = audioCtx.createGain();
+    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.6);
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+    noise.start();
+    noise.stop(audioCtx.currentTime + 0.6);
+  } catch(e){}
+}
+
+function playFanfareSound() {
+  if (!soundEnabled) return;
+  initAudio();
+  if (!audioCtx) return;
+  try {
+    const chords = [
+      [523.25, 659.25, 783.99],          // C major
+      [587.33, 739.99, 880.00],          // D major
+      [659.25, 830.61, 987.77],          // E major
+      [783.99, 987.77, 1046.50, 1318.51] // C major triumphant octave
+    ];
+    chords.forEach((chord, step) => {
+      chord.forEach(freq => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        const start = audioCtx.currentTime + step * 0.24;
+        const dur = (step === chords.length - 1) ? 1.2 : 0.26;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.1, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(start);
+        osc.stop(start + dur);
+      });
+    });
+  } catch(e){}
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById('soundToggleBtn');
+  if (btn) {
+    btn.textContent = soundEnabled ? '🔊 الصوت' : '🔇 مكتوم';
+    btn.style.color = soundEnabled ? 'var(--text-main)' : 'var(--danger)';
+  }
+  if (soundEnabled) {
+    playSelectSound();
+  }
+}
+
+/* =====================================================================
+   OFFICIAL QUESTION BANK (4th Grade Curriculum - Term 1)
+   ===================================================================== */
+const lessonBanks = {
+  // UNIT 1: تعلم الأساسيات
+  '1.1': {
+    unitNumber: 'الوحدة الأولى',
+    unitTitle: 'تعلم الأساسيات',
+    lessonTitle: 'الدرس الأول : الحاسب',
+    nextLessonKey: '1.2',
+    questions: [
+      { q: `الحاسب: جهاز الكتروني يتبع تعليمات محددة لاتخاذ القرارات والقيام بأمور مفيدة.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يتكون الحاسب المكتبي من جهازين اثنين متصلين ببعضهما.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `من مكونات الحاسب (الشاشة).`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `من مكونات الحاسب (الميكرفون).`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `من الأجهزة الملحقة بالحاسب (لوحة المفاتيح).`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `تُستخدم كاميرا الويب للتواصل المرئي عبر الإنترنت.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يمكن توصيل الطابعة بالحاسب من خلال سلك يو إس بي (USB) أو الشبكة اللاسلكية.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `قبل طباعة أي مستند، نتأكد من أن الحاسب متصل بالطابعة وأن الطابعة قيد التشغيل.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يمكن طباعة كل ما تراه على الشاشة.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يمكن الطباعة على الورق العادي فقط، ولا يمكن الطباعة على الملصقات أو المغلفات.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `أي من الأجهزة التالية يُعد من المكونات الرئيسة للحاسب المكتبي؟`, a: [`الطابعة`, `الشاشة`, `الماسح الضوئي`], c: 1 },
+      { q: `أي من الأجهزة التالية يُعد من الأجهزة الملحقة بالحاسب؟`, a: [`الفأرة`, `صندوق الحاسب`, `سماعات الأذن`], c: 2 },
+      { q: `الجهاز الذي يُستخدم لكتابة النصوص والأرقام والحروف هو:`, a: [`لوحة المفاتيح`, `مكبر الصوت`, `كاميرا الويب`], c: 0 },
+      { q: `الجهاز الذي يُستخدم لتحريك المؤشر على الشاشة هو:`, a: [`الميكروفون`, `الفأرة`, `الطابعة`], c: 1 },
+      { q: `للاستماع إلى الملفات الصوتية في الحاسب نستخدم:`, a: [`الماسح الضوئي`, `مكبر الصوت`, `لوحة المفاتيح`], c: 1 }
+    ],
+    prizes: ["100", "200", "300", "500", "1,000", "2,000", "4,000", "8,000", "16,000", "32,000", "64,000", "125,000", "250,000", "500,000", "1,000,000"],
+    milestones: [4, 9, 14]
+  },
+  '1.2': {
+    unitNumber: 'الوحدة الأولى',
+    unitTitle: 'تعلم الأساسيات',
+    lessonTitle: 'الدرس الثاني : سطح المكتب',
+    nextLessonKey: '1.3',
+    questions: [
+      { q: `سطح المكتب: هي النافذة الرئيسية التي تظهر عند تشغيل الحاسب.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `من مكونات سطح المكتب: شريط المهام، زر ابدأ، مساحة العمل، بعض الرموز.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `الملفات: هي البيانات والمعلومات الموجودة في الحاسب.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `للملفات نوع واحد فقط.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `يُفضل تسمية الملفات بأسماء عامة مثل "ملف 1" و"ملفي" لتسهيل العثور عليها.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `امتداد الملف يأتي بعد اسم الملف ويحدد نوعه ويفصل بين الاسم والامتداد نقطة.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `توجد دائماً نقطة تفصل بين اسم الملف وامتداده.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يمكن استخدام الرموز مثل / و * و ؟ في تسمية الملفات والمجلدات.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `عملية النسخ تؤدي إلى نقل الملف من مكان إلى آخر مع حذفه من المكان الأصلي.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `لحذف الملف نضغط عليه بزر الفأرة الأيمن ونختار (إعادة تسمية).`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `مساحة تخزينية على القرص الصلب في الحاسب، نحفظ وننظم الملفات والبرامج فيه:`, a: [`الملفات`, `المجلد`, `النوافذ`], c: 1 },
+      { q: `تسمى البيانات المخزنة والمعلومات الموجودة في الحاسب باسم:`, a: [`الملفات`, `الأيقونات`, `النوافذ`], c: 0 },
+      { q: `الجزء الذي يشير إلى نوع الملف ويأتي بعد النقطة في اسمه هو:`, a: [`أيقونة الملف`, `امتداد الملف`, `مجلد الملف`], c: 1 },
+      { q: `أي من أسماء المجلدات التالية يُعد اسماً مقبولاً وصحيحاً؟`, a: [`أعلى/أسفل`, `جهات الاتصال`, `<المصاريف>`], c: 1 },
+      { q: `لنقل ملف من مكان إلى آخر مع حذفه من مكانه الأصلي نستخدم الأمرين:`, a: [`نسخ ثم لصق`, `قص ثم لصق`, `حفظ ثم لصق`], c: 1 }
+    ],
+    prizes: ["100", "200", "300", "500", "1,000", "2,000", "4,000", "8,000", "16,000", "32,000", "64,000", "125,000", "250,000", "500,000", "1,000,000"],
+    milestones: [4, 9, 14]
+  },
+  '1.3': {
+    unitNumber: 'الوحدة الأولى',
+    unitTitle: 'تعلم الأساسيات',
+    lessonTitle: 'الدرس الثالث: إعدادات جهاز الحاسب',
+    nextLessonKey: '2.1',
+    questions: [
+      { q: `جميع أجهزة الحاسب تتشابه في صور وأيقونات سطح المكتب.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `نستطيع تخصيص سطح المكتب بالصور والألوان التي تعجبنا.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `أيقونة الوقت والتاريخ توجد في أعلى الشاشة من اليسار.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `توجد أيقونة مكبر الصوت على الجزء الأيسر من شريط المهام.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لا يمكن تغيير مستوى صوت الجهاز بالزيادة والنقصان.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `تقاس دقة شاشة الحاسب بوحدة (البكسل).`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `تظهر الشاشة الأكثر دقة النصوص والصور بشكل أكثر وضوحًا.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `اختيار الدقة العالية يعني دائمًا الحصول على رسومات أفضل على الشاشة.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `توجد أيقونة مكبر الصوت في الجانب الأيسر من شريط المهام.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لا يمكن للمستخدم تخصيص سطح المكتب الخاص به بالصور والألوان التي يفضلها.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `عند الضغط على التاريخ والوقت في شريط المهام تظهر:`, a: [`الساعة والتقويم`, `إعدادات الشاشة`, `خالط مستوى الصوت`], c: 0 },
+      { q: `الوحدة التي تستخدمها أجهزة الحاسب لإظهار النصوص والصور على الشاشة وترمز إلى دقة الشاشة هي:`, a: [`البكسل`, `الهيرتز`, `البايت`], c: 0 },
+      { q: `لتغيير دقة الشاشة، نضغط بزر الفأرة الأيمن على مساحة فارغة على سطح المكتب ثم نختار:`, a: [`تخصيص`, `إعدادات العرض`, `تحديث`], c: 1 },
+      { q: `لتغيير خلفية سطح المكتب، نضغط بزر الفأرة الأيمن على مساحة فارغة على سطح المكتب ثم نختار:`, a: [`تخصيص`, `إعدادات العرض`, `فرز حسب`], c: 0 },
+      { q: `من نافذة الإعدادات عند تخصيص سطح المكتب، نختار الصورة التي تعجبنا من قسم:`, a: [`الدقة`, `الخلفية`, `المنطقة الزمنية`], c: 1 }
+    ],
+    prizes: ["100", "200", "300", "500", "1,000", "2,000", "4,000", "8,000", "16,000", "32,000", "64,000", "125,000", "250,000", "500,000", "1,000,000"],
+    milestones: [4, 9, 14]
+  },
+
+  // UNIT 2: العمل على النص
+  '2.1': {
+    unitNumber: 'الوحدة الثانية',
+    unitTitle: 'العمل على النص',
+    lessonTitle: 'الدرس الأول: لوحة المفاتيح',
+    nextLessonKey: '2.2',
+    questions: [
+      { q: `تستخدم لوحة المفاتيح لعرض محتويات الحاسب.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `برنامج مايكروسوفت وورد مصمم لعمل العروض التقديمية.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `نستطيع فتح برنامج مايكروسوفت وورد بالضغط على أيقونة الوورد في قائمة ابدأ.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `في الوورد نكتب باللغة العربية فقط.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `يُستخدم مفتاح التراجع (Backspace) لحذف الحرف الأخير.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لبدء سطر جديد في الوورد نضغط زر إدخال Enter.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `للكتابة باللغة الإنجليزية نضغط على مفتاحي Shift + Alt.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يُستخدم مفتاح قفل الحروف الكبيرة (Caps Lock) لكتابة الحروف الإنجليزية الكبيرة.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `الإشارة الوامضة التي تظهر في صفحة برنامج وورد وتُشير إلى موضع الكتابة تُسمى المؤشر.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يُستخدم مفتاح الحذف (Delete) لإضافة مسافة فارغة بين الكلمات.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `المفتاح الذي يُستخدم لإنشاء سطر جديد أو فقرة جديدة هو:`, a: [`مفتاح المسافة`, `مفتاح الإدخال (Enter)`, `مفتاح الخروج (Esc)`], c: 1 },
+      { q: `المفتاح الذي يُستخدم لإضافة مسافة فارغة بين الكلمات هو:`, a: [`مفتاح التبديل (Alt)`, `مفتاح المسافة`, `مفتاح قفل الحروف الكبيرة`], c: 1 },
+      { q: `لتغيير لغة الكتابة في لوحة المفاتيح نضغط معاً على مفتاحي:`, a: [`Ctrl + Alt`, `Shift + Alt`, `Enter + Shift`], c: 1 },
+      { q: `عند الكتابة باللغة الإنجليزية، يجب أن يكون اتجاه النص:`, a: [`من الأعلى إلى الأسفل`, `من اليمين إلى اليسار`, `من اليسار إلى اليمين`], c: 2 },
+      { q: `الإشارة الوامضة في صفحة برنامج وورد التي تُحدد مكان بدء الكتابة تُسمى:`, a: [`المؤشر`, `السطر`, `الفقرة`], c: 0 }
+    ],
+    prizes: ["100", "200", "300", "500", "1,000", "2,000", "4,000", "8,000", "16,000", "32,000", "64,000", "125,000", "250,000", "500,000", "1,000,000"],
+    milestones: [4, 9, 14]
+  },
+  '2.2': {
+    unitNumber: 'الوحدة الثانية',
+    unitTitle: 'العمل على النص',
+    lessonTitle: 'الدرس الثاني: تحرير النص',
+    nextLessonKey: '2.3',
+    questions: [
+      { q: `لحذف حرف أو كلمة نستخدم مفتاحي ديليت Delete أو باك سبيس Backspace.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `مفتاح ديليت Delete يحذف الحرف التالي (ما بعد المؤشر).`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `مفتاح باك سبيس Backspace يحذف الحرف السابق (ما قبل المؤشر).`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لإضافة مسافة بين الكلمات والجمل نستخدم مفتاح انتر Enter.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `لتحريك المؤشر نستخدم مفاتيح الأسهم في لوحة المفاتيح.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `تُستخدم مفاتيح الأسهم لتحريك المؤشر في اتجاهين فقط هما اليمين واليسار.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `لكتابة حرف إنجليزي كبير نضغط باستمرار على مفتاح Shift ثم نضغط على مفتاح الحرف المطلوب.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لكتابة الرمز الموجود أعلى المفتاح في لوحة المفاتيح نضغط على مفتاح Shift مع المفتاح.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `مفتاح كابس لوك Caps lock يفيد في كتابة الأحرف الإنجليزية (كبيرة).`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لكتابة حرف الهمزة (أ) باللغة العربية نضغط باستمرار على مفتاح Shift ثم نضغط على مفتاح D.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `لتحريك المؤشر عبر جميع اتجاهات النص المكتوب نستخدم:`, a: [`مفاتيح الأسهم`, `مفتاح المسافة`, `مفتاح الحذف`], c: 0 },
+      { q: `لتحديد النص باستخدام الفأرة نضغط باستمرار ونسحب باستخدام:`, a: [`زر الفأرة الأيمن`, `زر الفأرة الأيسر`, `عجلة التمرير`], c: 1 },
+      { q: `لتحديد النص باستخدام لوحة المفاتيح نضغط على أحد الأسهم مع الضغط المستمر على مفتاح:`, a: [`Caps Lock`, `Delete`, `Shift`], c: 2 },
+      { q: `يُطلق على مفتاح Shift باللغة العربية اسم مفتاح:`, a: [`المسافة`, `الإدخال`, `العالي`], c: 2 },
+      { q: `لكتابة الفاصلة وعلامات الترقيم في النص نستخدم المفتاح الخاص بها مع الضغط المستمر على مفتاح:`, a: [`Shift`, `Delete`, `Caps Lock`], c: 0 }
+    ],
+    prizes: ["100", "200", "300", "500", "1,000", "2,000", "4,000", "8,000", "16,000", "32,000", "64,000", "125,000", "250,000", "500,000", "1,000,000"],
+    milestones: [4, 9, 14]
+  },
+  '2.3': {
+    unitNumber: 'الوحدة الثانية',
+    unitTitle: 'العمل على النص',
+    lessonTitle: 'الدرس الثالث: تنسيق النص',
+    nextLessonKey: '2.4',
+    questions: [
+      { q: `تتيح برامج معالجة النصوص مثل مايكروسوفت وورد تحرير النصوص لتصبح أكثر وضوحًا وجاذبية.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لتنسيق نص أو كلمة يجب أن نقوم بتظليله أولا.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `أدوات التنسيق في الوورد موجودة في تبويب (الشريط الرئيسي) مجموعة (خط).`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يوجد في الوورد نوع واحد من الخطوط.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `يجب أن يكون عنوان المقالة غير مفهوم لجذب انتباه القراء.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `من قواعد الكتابة الصحيحة الضغط على مفتاح المسافة (Spacebar) مرة واحدة بعد كل كلمة.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `عند الضغط على زر حفظ (Save) من شريط أدوات الوصول السريع، يُحفظ المستند في موقعه الحالي بنفس الاسم.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لوضع مسافة بين الكلمات نضغط على مفتاح إدخال (Enter).`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `اختصار البحث في الوورد هو Ctrl + F.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `اختصار التراجع في الوورد هو Ctrl + Z.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `الرمز الذي يُستخدم لجعل النص غامقًا (Bold) في برنامج مايكروسوفت وورد هو:`, a: [`B`, `I`, `U`], c: 0 },
+      { q: `لجعل بعض الأجزاء في النص بارزة بلون خلفية مثل الأصفر نستخدم زر:`, a: [`لون الخط (Font color)`, `لون تمييز النص (Text Highlight Color)`, `حجم الخط (Font size)`], c: 1 },
+      { q: `للتراجع عن إجراء أو تنسيق قمت به في المستند نستخدم اختصار لوحة المفاتيح:`, a: [`Ctrl + Z`, `Ctrl + F`, `Ctrl + O`], c: 0 },
+      { q: `لحفظ المستند لأول مرة واختيار اسمه وموقعه، نضغط من علامة تبويب ملف (File) على:`, a: [`فتح (Open)`, `طباعة (Print)`, `حفظ باسم (Save as)`], c: 2 },
+      { q: `الرمز الذي يُستخدم لتسطير النص (Underline) هو:`, a: [`B`, `U`, `I`], c: 1 }
+    ],
+    prizes: ["100", "200", "300", "500", "1,000", "2,000", "4,000", "8,000", "16,000", "32,000", "64,000", "125,000", "250,000", "500,000", "1,000,000"],
+    milestones: [4, 9, 14]
+  },
+  '2.4': {
+    unitNumber: 'الوحدة الثانية',
+    unitTitle: 'العمل على النص',
+    lessonTitle: 'الدرس الرابع: تنسيق الفقرة',
+    nextLessonKey: '3.1',
+    questions: [
+      { q: `الفقرة هي مجموعة من الجمل التي تشتمل على فكرة أو معنى رئيسي واحد.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يجب علينا تظليل الكلمة أو النص لنقوم بتنسيقه.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `نستطيع إنشاء قوائم ذات تعداد نقطي أو رقمي في الوورد.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `محاذاة النص تكون إلى الجهة اليمنى فقط.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `لخيارات المحاذاة نذهب إلى تبويب (الشريط الرئيسي) قسم (فقرة).`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يعني تظليل أو تمييز النص (Highlight) تلوين الخلفية خلف الكلمات مثل قلم التحديد.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `للتظليل لون واحد فقط هو الأصفر.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `لإدراج رمز خاص في المستند، ننتقل إلى علامة التبويب "الشريط الرئيسي" ثم نختار "رمز".`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `الحدود والتظليل في الوورد تجعل النص أفضل وأسهل للقراءة وتركز على أجزاء معينة.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يُنصح بأخذ استراحة لمدة 5 دقائق بعد 50 دقيقة من العمل للحفاظ على صحتك.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `مجموعة الجمل التي تشمل فكرة أو معنى رئيسًا واحدًا تُسمى:`, a: [`الفقرة`, `المحاذاة`, `التظليل`], c: 0 },
+      { q: `لإضافة تظليل (لون خلفية) إلى فقرة أو نص، نضغط على السهم الصغير بجوار زر:`, a: [`تعبئة (Fill)`, `حدود (Border)`, `رمز (Symbol)`], c: 0 },
+      { q: `لإزالة الحدود المضافة حول الفقرة، نختار من قائمة الحدود خيار:`, a: [`حدود خارجية`, `كافة الحدود`, `بلا حدود`], c: 2 },
+      { q: `أثناء كتابة قائمة ذات تعداد نقطي، لإدخال رمز نقطي جديد تلقائيًا نضغط على مفتاح:`, a: [`Enter`, `Shift`, `Esc`], c: 0 },
+      { q: `لإدراج رمز (Symbol) في مستند مايكروسوفت وورد، ننتقل إلى علامة التبويب:`, a: [`تخطيط`, `تصميم`, `إدراج`], c: 2 }
+    ],
+    prizes: ["100", "200", "300", "500", "1,000", "2,000", "4,000", "8,000", "16,000", "32,000", "64,000", "125,000", "250,000", "500,000", "1,000,000"],
+    milestones: [4, 9, 14]
+  },
+
+  // UNIT 3: عالمي المتصل
+  '3.1': {
+    unitNumber: 'الوحدة الثالثة',
+    unitTitle: 'عالمي المتصل',
+    lessonTitle: 'الدرس الأول : الموقع الإلكتروني',
+    nextLessonKey: '3.2',
+    questions: [
+      { q: `الانترنت: مكتبة ضخمة يسهل الوصول إليها وبتكلفة بسيطة.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `متصفح الانترنت هو برنامج يستخدم لفتح ومشاهدة المواقع الإلكترونية.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لزيارة أي موقع إلكتروني نحتاج إلى متصفح للمواقع الإلكترونية، وجهاز حاسب آلي، واتصال بالإنترنت.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يمكن أن تكون الروابط التشعبية: كلمة أو جملة أو صورة أو غيرها.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لفتح موقع إلكتروني نكتب عنوان الصفحة في شريط العنوان ثم نضغط على مفتاح Enter.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يفيد شريط التمرير في التنقل بين أعلى وأسفل الصفحة.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `للانتقال إلى صفحات أخرى مرتبطة داخل الموقع الإلكتروني نضغط على الروابط التشعبية.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `عند وضع مؤشر الفأرة على ارتباط تشعبي يبقى شكل المؤشر سهماً ولا يتغير.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `المواقع الإلكترونية ثابتة ولا تخضع للتحديث الدائم.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `يظهر تاريخ آخر تحديث للموقع الإلكتروني في أسفل الصفحة في أغلب الأحيان.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `شبكة عالمية كبيرة تربط بين الكثير من أجهزة الحاسوب والأجهزة الذكية حول العالم هي:`, a: [`الإنترنت`, `المتصفح`, `شريط التمرير`], c: 0 },
+      { q: `البرنامج الذي تستخدمه لفتح ومشاهدة الصفحات الإلكترونية يُسمى:`, a: [`معالج النصوص`, `متصفح المواقع الإلكترونية`, `مستكشف الملفات`], c: 1 },
+      { q: `أي من البرامج التالية يُعد مثالاً على متصفح المواقع الإلكترونية؟`, a: [`الرسام (Paint)`, `الحاسبة (Calculator)`, `جوجل كروم (Google Chrome)`], c: 2 },
+      { q: `أين نكتب عنوان الصفحة الإلكترونية التي نريد فتحها داخل المتصفح؟`, a: [`شريط المهام`, `شريط العنوان`, `شريط التمرير`], c: 1 },
+      { q: `بعد كتابة عنوان الموقع الإلكتروني في شريط العنوان نضغط على مفتاح:`, a: [`Shift`, `Delete`, `Enter`], c: 2 }
+    ],
+    prizes: ["100", "200", "300", "500", "1,000", "2,000", "4,000", "8,000", "16,000", "32,000", "64,000", "125,000", "250,000", "500,000", "1,000,000"],
+    milestones: [4, 9, 14]
+  },
+  '3.2': {
+    unitNumber: 'الوحدة الثالثة',
+    unitTitle: 'عالمي المتصل',
+    lessonTitle: 'الدرس الثاني : البحث في الإنترنت',
+    nextLessonKey: '3.3',
+    questions: [
+      { q: `نستطيع البحث في الانترنت عن صورة أو فيديو أو أخبار.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `من أشهر محركات البحث مايكروسوفت وورد و بوربوينت.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `يحتوي المتصفح على أدوات تساعد في التنقل بين المواقع الإلكترونية المختلفة بسهولة.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يُستخدم زر الرجوع (Back) للانتقال إلى الصفحة التالية.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `يُستخدم زر إيقاف (Stop) لإلغاء تحميل الصفحة.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يُستخدم زر الصفحة الرئيسة (Home button) للانتقال إلى الصفحة الرئيسة للمتصفح.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `حفظ أسماء المواقع أسهل من البحث عنها.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `يُستخدم شريط العنوان (Address bar) لكتابة عنوان موقع على شبكة الإنترنت.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `من محركات البحث الأكثر شيوعًا محرك البحث جوجل (Google) ومحرك البحث بينج (Bing).`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `قد تحتوي نتيجة البحث في محرك البحث على العشرات أو الآلاف من الصفحات الإلكترونية.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لإعادة تحميل الصفحة الإلكترونية في المتصفح نضغط على زر:`, a: [`الانتقال للأمام (Forward)`, `التحديث (Refresh)`, `علامة تبويب جديدة (New Tab)`], c: 1 },
+      { q: `لعرض أكثر من صفحة إلكترونية في نافذة متصفح واحدة نستخدم زر:`, a: [`إيقاف (Stop)`, `الصفحة الرئيسة (Home button)`, `علامة تبويب جديدة (New Tab)`], c: 2 },
+      { q: `المكان المخصص لكتابة عنوان الموقع الإلكتروني في المتصفح هو:`, a: [`شريط العنوان (Address bar)`, `زر التحديث (Refresh)`, `زر الرجوع (Back)`], c: 0 },
+      { q: `الأداة التي تساعدك في إيجاد المعلومات والصور ومقاطع الفيديو والأخبار على الإنترنت دون حفظ عناوين المواقع هي:`, a: [`زر إيقاف`, `زر التحديث`, `محرك البحث`], c: 2 },
+      { q: `الخطوة الأولى للبحث عن معلومة باستخدام محرك البحث بعد فتحه هي:`, a: [`الضغط على زر إيقاف`, `كتابة كلمة أو عبارة ذات صلة بالمعلومات المطلوبة`, `إغلاق المتصفح`], c: 1 }
+    ],
+    prizes: ["100", "200", "300", "500", "1,000", "2,000", "4,000", "8,000", "16,000", "32,000", "64,000", "125,000", "250,000", "500,000", "1,000,000"],
+    milestones: [4, 9, 14]
+  },
+  '3.3': {
+    unitNumber: 'الوحدة الثالثة',
+    unitTitle: 'عالمي المتصل',
+    lessonTitle: 'الدرس الثالث : مصادر المعلومات',
+    nextLessonKey: '3.4',
+    questions: [
+      { q: `كل المعلومات الموجودة في الانترنت صحيحة وموثوقة.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `المعلومات الموثوقة هي المعلومات التي تجدها في مواقع رسمية ومعتمدة.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يُشير الامتداد (.edu) في عنوان الموقع الإلكتروني إلى مواقع المؤسسات التعليمية.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `المعلومات الأقدم تاريخًا تكون عادةً أكثر موثوقية من المعلومات الحديثة.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `نستطيع نسخ نص من موقع إنترنت ولصقه في محرر نصوص مثل مايكروسوفت وورد.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لنسخ النص المحدد باستخدام زر الفأرة الأيمن، نختار أمر "لصق" (Paste).`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `يُعد نسخ أعمال الآخرين من الإنترنت ونسبها لنفسك سرقة للملكية الفكرية وتعديًا على حقوقهم.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `ليس كل ما يعرض في الإنترنت صحيح.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `إذا رغبت في استعارة نص أو صورة من الإنترنت، يجب عليك ذكر المصدر ونسبه لصاحبه.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `الموقع الذي ينتهي عنوانه بـ gov يعتبر موقع حكومي.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `أي مما يلي يُعد مثالاً على المواقع الرسمية الموثوقة؟`, a: [`مواقع الوزارات الحكومية`, `المواقع العامة المجهولة`, `تعليقات الأشخاص العشوائية`], c: 0 },
+      { q: `للتحقق من حداثة المعلومات في صفحة إلكترونية، ننظر إلى:`, a: [`لون الصفحة`, `تاريخ آخر تعديل`, `حجم الخط`], c: 1 },
+      { q: `بعد تظليل النص المراد نسخه من الإنترنت، نضغط بزر الفأرة الأيمن ونختار:`, a: [`نسخ (Copy)`, `حذف (Delete)`, `طباعة (Print)`], c: 0 },
+      { q: `من البرامج التي يمكن لصق النصوص المنسوخة من الإنترنت بداخلها:`, a: [`الحاسبة`, `مايكروسوفت وورد`, `الرسام`], c: 1 },
+      { q: `عند الرغبة في استخدام نص أو صورة من الإنترنت بشكل صحيح، يجب عليك:`, a: [`نسبها لنفسك`, `حذف اسم صاحبها`, `ذكر المصدر ونسبه لصاحبه`], c: 2 }
+    ],
+    prizes: ["100", "200", "300", "500", "1,000", "2,000", "4,000", "8,000", "16,000", "32,000", "64,000", "125,000", "250,000", "500,000", "1,000,000"],
+    milestones: [4, 9, 14]
+  },
+  '3.4': {
+    unitNumber: 'الوحدة الثالثة',
+    unitTitle: 'عالمي المتصل',
+    lessonTitle: 'الدرس الرابع: السلامة على الإنترنت',
+    nextLessonKey: '4.1',
+    questions: [
+      { q: `يُعد الإنترنت أداة للبحث عن المعلومات وللتواصل مع الآخرين في أنحاء العالم.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `من الآمن التحدث إلى أشخاص لا تعرفهم عبر الرسائل الفورية والبريد الإلكتروني.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `من أخلاقيات الانترنت تصحيح أخطاء الآخرين باستمرار.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `أنصح المخطئ أمام الآخرين ليستفيدوا ولا يخطئوا مثله.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `من أخلاقيات استخدام برامج التواصل أن تكون رسائلك مختصرة وواضحة.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `العمر، عنوان السكن، رقم الهاتف، معلومات لا نعطيها لأي شخص.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `عند تعرضي لخطر أو تهديد ألجأ إلى شخص كبير في العائلة.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لا يستطيع أحد غير أصدقائك قراءة مشاركاتك في غرف المحادثة.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `قد يمنعك صاحب المدونة أو غرفة المحادثة من المشاركة أو الكتابة في حال كنت غير مهذب.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لا حاجة لتحديث برنامج مكافحة الفيروسات بعد تثبيته على جهاز الحاسب.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `قائمة القواعد السلوكية التي تصف ثقافة التعامل عند استخدام الإنترنت تُسمى:`, a: [`أخلاقيات الإنترنت`, `محركات البحث`, `غرف الدردشة`], c: 0 },
+      { q: `ماذا يجب أن تفعل عندما يهددك شخص ما عبر الإنترنت؟`, a: [`ترد عليه بغضب`, `تبلغ شخصاً كبيراً في الأسرة`, `تعطيه رقم هاتفك`], c: 1 },
+      { q: `أي من الخيارات التالية يُعد اسماً مستعاراً ملائماً لاستخدامه على الإنترنت؟`, a: [`رقم هاتفك`, `عنوان منزلك`, `اسم شخصية مفضل لديك`], c: 2 },
+      { q: `البرنامج الذي يدخل إلى جهاز الحاسب ويحاول إلحاق الضرر به يُعرف بـ:`, a: [`الفيروس`, `المتصفح`, `المجلد`], c: 0 },
+      { q: `من الأضرار التي قد يسببها الفيروس لجهاز الحاسب الخاص بك:`, a: [`زيادة سرعة الإنترنت`, `حذف الملفات أو سرقة المعلومات الشخصية`, `تنظيم المجلدات`], c: 1 }
+    ],
+    prizes: ["100", "200", "300", "500", "1,000", "2,000", "4,000", "8,000", "16,000", "32,000", "64,000", "125,000", "250,000", "500,000", "1,000,000"],
+    milestones: [4, 9, 14]
+  },
+
+  // UNIT 4: العمل مع البرمجة باستخدام سكراتش
+  '4.1': {
+    unitNumber: 'الوحدة الرابعة',
+    unitTitle: 'العمل مع البرمجة باستخدام سكراتش',
+    lessonTitle: 'الدرس الأول: أساسيات سكراتش',
+    nextLessonKey: '4.2',
+    questions: [
+      { q: `الخوارزمية: مجموعة من التعليمات المتسلسلة خطوة بخطوة لحل مشكلة أو إكمال مهمة.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لا يُعد ترتيب الخطوات أمرًا مهمًا عند تطبيق الخوارزمية للوصول إلى النتيجة الصحيحة.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `البرمجة: هي عملية تحويل الخوارزمية إلى لغة يستطيع الحاسب فهمها.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يساعد تعلم البرمجة على اكتساب مهارات مثل حل المشكلات والتفكير الحاسوبي والتفكير الإبداعي.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `سكراتش: لغة برمجية صعبة تعتمد على كتابة الأكواد الرياضية.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `لا يمكن تحميل سكراتش كبرنامج على جهاز الحاسب.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `يمكن العمل على سكراتش عبر الانترنت ولا بد من التسجيل فيها لحفظ الأعمال.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `الكائن في سكراتش: هو شخصية تنفذ أحداثا معينة في المشروع.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لا يمكن أن يحتوي مشروع سكراتش على أكثر من كائن واحد.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `يمكن تغيير مكان الكائن في سكراتش بواسطة السحب والإفلات.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `تُعد وصفة إعداد الكعكة أو اتجاهات الوصول إلى الحديقة مثالًا على:`, a: [`الخوارزمية`, `المنصة`, `الكائن`], c: 0 },
+      { q: `المنطقة التي تستطيع إضافة اللبنات البرمجية فيها لتكوين المقطع البرمجي تُسمى:`, a: [`لوحة الكائنات`, `منطقة البرمجة`, `شريط الأدوات`], c: 1 },
+      { q: `الشخصية أو العنصر البرمجي الذي ينفذ أوامر ويتفاعل مع الأحداث في المشروع يُسمى:`, a: [`الكائن`, `الخلفية`, `القائمة`], c: 0 },
+      { q: `الزر الذي يُستخدم لبدء عمل المقطع البرمجي في سكراتش هو:`, a: [`إشارة الإيقاف`, `العلم الأخضر`, `زر تسجيل الدخول`], c: 1 },
+      { q: `لحفظ مشروع سكراتش على جهاز الحاسب الخاص بك نختار من قائمة ملف:`, a: [`الحفظ إلى حاسوبك`, `جديد`, `التحميل من حاسوبك`], c: 0 }
+    ],
+    prizes: ["100", "200", "300", "500", "1,000", "2,000", "4,000", "8,000", "16,000", "32,000", "64,000", "125,000", "250,000", "500,000", "1,000,000"],
+    milestones: [4, 9, 14]
+  },
+  '4.2': {
+    unitNumber: 'الوحدة الرابعة',
+    unitTitle: 'العمل مع البرمجة باستخدام سكراتش',
+    lessonTitle: 'الدرس الثاني: استخدام اللبنات البرمجية',
+    nextLessonKey: '4.3',
+    questions: [
+      { q: `يطلق على الأوامر في سكراتش اسم اللبنات.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يمكن إضافة اللبنات إلى منطقة البرمجة بواسطة السحب والإفلات بالفأرة.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لا يمكن حذف اللبنة البرمجية إلا من خلال الضغط على مفتاح المسافة.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `لكل فئة من فئات اللبنات في سكراتش لون معين يميزها عن غيرها.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يوجد 9 فئات من اللبنات الرئيسية في لوحة اللبنات.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `توجد لبنة التحدث (قل) في فئة لبنات (التحكم).`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `عند الضغط على اللبنة بالزر الأيمن يظهر 3 خيارات (مضاعفة، إضافة تعليق، حذف اللبنة).`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يمكن إضافة أصوات للكائنات من جهاز الحاسب أو من مكتبة الأصوات في سكراتش.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `القيمة الافتراضية للخطوات في لبنة "تحرك ( ) خطوة" هي 10 خطوات ويمكن تغييرها.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لا نستطيع تسجيل صوت وإضافته لكائن في سكراتش.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `الفئة المسؤولة عن تحريك الكائنات على المنصة هي فئة:`, a: [`الحركة`, `الهيئة`, `الصوت`], c: 0 },
+      { q: `الفئة المسؤولة عن تغيير مظهر الكائن هي فئة:`, a: [`التحكم`, `الأحداث`, `الهيئة`], c: 2 },
+      { q: `أي من اللبنات التالية تجعل الكائن يُظهر نصًا في فقاعة تحدث لمدة محددة من الثواني؟`, a: [`تحرك 10 خطوة`, `قل ( ) لمدة ( ) ثانية`, `استدر 15 درجة`], c: 1 },
+      { q: `يمكن حذف أي لبنة برمجية من منطقة البرمجة عن طريق:`, a: [`سحبها وإفلاتها إلى لوحة اللبنات البرمجية مرة أخرى`, `الضغط على العلم الأخضر`, `تغيير لون الكائن`], c: 0 },
+      { q: `القيمة الافتراضية لعدد الخطوات في لبنة "تحرك ( ) خطوة" هي:`, a: [`5`, `10`, `15`], c: 1 }
+    ],
+    prizes: ["100", "200", "300", "500", "1,000", "2,000", "4,000", "8,000", "16,000", "32,000", "64,000", "125,000", "250,000", "500,000", "1,000,000"],
+    milestones: [4, 9, 14]
+  },
+  '4.3': {
+    unitNumber: 'الوحدة الرابعة',
+    unitTitle: 'العمل مع البرمجة باستخدام سكراتش',
+    lessonTitle: 'الدرس الثالث : التكرارات في سكراتش',
+    nextLessonKey: '4.4',
+    questions: [
+      { q: `تسمح لك التكرارات بإعادة تنفيذ نفس الأوامر البرمجية بدلاً من إعادة كتابتها وتكرارها.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يدعم برنامج سكراتش نوعين فقط من التكرارات.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `تُستخدم لبنة (كرّر) عندما تريد تنفيذ مجموعة من الأوامر لعدد معين من المرات.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `القيمة الافتراضية لعدد مرات التكرار في لبنة (كرّر) هي 10.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يجب إضافة اللبنات التي تريد تكرارها داخل لبنة (كرّر).`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `ينفذ سكراتش الأوامر التي نكتبها بشكل عشوائي.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `توقف لبنة (انتظر ثانية) المقطع البرمجي عن العمل لمدة محددة من الثواني.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لا يمكن تغيير عدد الثواني داخل لبنة (انتظر ثانية).`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `توجد لبنة (قل) في فئة لبنات الهيئة.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `توجد لبنة (شغّل الصوت حتى انتهائه) في فئة لبنات التحكم.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `كم عدد أنواع التكرارات التي يدعمها برنامج سكراتش؟`, a: [`نوعان`, `ثلاثة أنواع`, `أربعة أنواع`], c: 1 },
+      { q: `توجد لبنة (كرّر) في فئة لبنات:`, a: [`التحكم`, `الأحداث`, `الصوت`], c: 0 },
+      { q: `يُسمى التكرار المستخدم لعدد محدد من المرات باسم:`, a: [`التكرار المتغير`, `التكرار الثابت`, `التكرار المفتوح`], c: 1 },
+      { q: `اللبنة التي توقف المقطع البرمجي عن العمل لمدة محددة من الثواني هي:`, a: [`كرّر باستمرار`, `تحرك`, `انتظر ( ) ثانية`], c: 2 },
+      { q: `لجعل الكائن يُشكّل مربعاً أثناء حركته نضبط عدد التكرارات في لبنة (كرّر) على:`, a: [`4 مرات`, `6 مرات`, `10 مرات`], c: 0 }
+    ],
+    prizes: ["100", "200", "300", "500", "1,000", "2,000", "4,000", "8,000", "16,000", "32,000", "64,000", "125,000", "250,000", "500,000", "1,000,000"],
+    milestones: [4, 9, 14]
+  },
+  '4.4': {
+    unitNumber: 'الوحدة الرابعة',
+    unitTitle: 'العمل مع البرمجة باستخدام سكراتش',
+    lessonTitle: 'الدرس الرابع : الرسم بواسطة سكراتش',
+    nextLessonKey: null,
+    questions: [
+      { q: `لإضافة القلم في سكراتش نذهب إلى مقاطع برمجية > إدراج إضافة > القلم.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لا نستطيع رسم خطوط ونقاط وأشكال في سكراتش.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `تجعل لبنة (ارفع القلم) الكائن يترك أثرًا عند تحركه على المنصة.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `تجعل لبنة (أنزل القلم) الكائن يترك أثرًا عند تحركه على المنصة.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لرسم خط متقطع نستخدم لبنتي رفع القلم وإنزاله بالتناوب.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لا يمكن تغيير لون القلم أثناء عمل المقطع البرمجي في سكراتش.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `كلما زادت قيمة حجم القلم أصبح سمك الخط المرسوم أقل عرضًا.`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `لرسم مثلث في سكراتش نكرر اللبنات ثلاث مرات بزاوية استدارة 120 درجة.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `لبنة (مسح الكل) تمسح كل ما في المنصة.`, a: [`صح`, `خطأ`], c: 0 },
+      { q: `يمكننا تغيير حجم القلم بواسطة لبنة (اطبع).`, a: [`صح`, `خطأ`], c: 1 },
+      { q: `الرقم الذي يمثل اللون الأحمر في لبنة (اجعل لون القلم مساويًا) هو:`, a: [`10`, `60`, `100`], c: 2 },
+      { q: `الرقم الذي يمثل اللون الأخضر في لبنة (اجعل لون القلم مساويًا) هو:`, a: [`30`, `60`, `10`], c: 0 },
+      { q: `لتغيير سمك القلم بمقدار محدد أثناء عمل المقطع البرمجي نستخدم لبنة:`, a: [`غيّر لون القلم بمقدار`, `غيّر حجم القلم بمقدار`, `مسح الكل`], c: 1 },
+      { q: `زاوية الاستدارة المستخدمة لرسم شكل المربع في سكراتش هي:`, a: [`90 درجة`, `120 درجة`, `10 درجات`], c: 0 },
+      { q: `عند استخدام لبنة (اطبع) من فئة القلم، فإن الكائن يقوم بـ:`, a: [`تغيير لونه`, `التوقف عن الحركة`, `إنشاء نسخة مشابهة له`], c: 2 }
+    ],
+    prizes: ["100", "200", "300", "500", "1,000", "2,000", "4,000", "8,000", "16,000", "32,000", "64,000", "125,000", "250,000", "500,000", "1,000,000"],
+    milestones: [4, 9, 14]
+  }
+};
+
+/* =====================================================================
+   APP STATE & VARIABLES
+   ===================================================================== */
+let currentLessonKey = '1.1';
+let currentQuestions = [];
+let currentPrizes = [];
+let currentMilestones = [];
+
+let curQIndex = 0;
+let isAnswered = false;
+let hiddenIndices = [];
+let timeLeft = 30;
+let timerInterval = null;
+let timerPausedByModal = false;
+let lessonStartTime = 0; 
+let gameLevel = 'advanced'; 
+
+// Lifelines state
+let lifelinesUsed = {
+  fifty: false,
+  phone: false,
+  audience: false,
+  pause: false,
+  bomb: false
+};
+
+// Cumulative session progress (stores passed lessons)
+let sessionCompletedLessons = [];
+
+// Helper DOM selector
+const $ = (id) => document.getElementById(id);
+
+/* =====================================================================
+   GENDER DETECTION HELPER
+   ===================================================================== */
+const FEMININE_NAMES = new Set([
+  'مريم', 'فاطمة', 'فاطمه', 'عائشة', 'عائشه', 'خديجة', 'خديجه', 'زينب', 'سارة', 'ساره', 'نورة', 'نوره',
+  'ريم', 'هند', 'شهد', 'رغد', 'رهف', 'حنين', 'جنى', 'جود', 'ليان', 'دانة', 'دانه', 'أمل', 'امل',
+  'بدور', 'لطيفة', 'لطيفه', 'أسماء', 'اسماء', 'شيماء', 'نجلاء', 'هيفاء', 'مها', 'هناء', 'منى', 'هدى',
+  'رنا', 'سلمى', 'لمى', 'ياسمين', 'تسنيم', 'إيمان', 'ايمان', 'عبير', 'روان', 'رزان', 'بيان', 'خلود',
+  'غادة', 'غاده', 'جميلة', 'جميله', 'نوال', 'منال', 'أروى', 'اروى', 'لمياء', 'صفاء', 'وفاء', 'سمية',
+  'سميه', 'أميرة', 'اميره', 'أفنان', 'افنان', 'بشرى', 'يارا', 'ريماس', 'سحاب', 'جواهر', 'مشاعل',
+  'عفاف', 'وسن', 'وجد', 'ترف', 'ريف', 'غلا', 'تالا', 'سما', 'جوري', 'تولين', 'وتين', 'إيلاف'
+]);
+
+function isFeminine(fullName) {
+  if (!fullName) return false;
+  const clean = fullName.replace(/^(أ\.|أ|أستاذة|المعلمة|د\.)\s*/, '').trim();
+  const firstWord = clean.split(/\s+/)[0];
+  if (FEMININE_NAMES.has(firstWord)) return true;
+  if (firstWord.endsWith('ة') || firstWord.endsWith('ه') || firstWord.endsWith('ى') || firstWord.endsWith('اء')) {
+    const maleExceptions = new Set(['حمزة', 'حمزه', 'طلحة', 'طلحه', 'أسامة', 'اسامه', 'قتادة', 'قتاده', 'عبيدة', 'عبيده', 'معاوية', 'معاويه', 'حذيفة', 'حذيفه']);
+    if (maleExceptions.has(firstWord)) return false;
+    return true;
+  }
+  return false;
+}
+
+/* =====================================================================
+   INITIALIZATION & PERSISTENCE
+   ===================================================================== */
+window.addEventListener('DOMContentLoaded', async () => {
+  // Clear old buggy history versions to avoid conflicts
+  localStorage.removeItem('whowants_history');
+  
+  // Load state via standard local storage to ensure it persists across reloads perfectly
+  try {
+    const localHist = localStorage.getItem('whowants_history_v3');
+    if (localHist) {
+      const state = JSON.parse(localHist);
+      if (state.studentName && $('studentName')) $('studentName').value = state.studentName;
+      if (state.studentClass && $('studentClass')) $('studentClass').value = state.studentClass;
+      if (state.teacherName && $('teacherName')) $('teacherName').value = state.teacherName;
+      if (state.teacherCity && $('teacherCity')) $('teacherCity').value = state.teacherCity;
+      if (state.teacherSchool && $('teacherSchool')) $('teacherSchool').value = state.teacherSchool;
+      if (state.completedLessons && Array.isArray(state.completedLessons)) {
+        sessionCompletedLessons = state.completedLessons;
+        updatePrevCertBox();
+      }
+    }
+  } catch(e) {}
+});
+
+// Listener to detect if student types a different name
+$('studentName').addEventListener('input', function() {
+  const currentName = this.value.trim();
+  try {
+    const localHist = localStorage.getItem('whowants_history_v3');
+    if (localHist) {
+      const state = JSON.parse(localHist);
+      if (state.studentName && state.studentName !== currentName && currentName !== '') {
+         // Name differs from saved history, reset current memory and hide cert
+         sessionCompletedLessons = [];
+         $('prevCertBox').classList.add('hidden');
+      } else if (sessionCompletedLessons.length > 0) {
+         // Name matches or is empty, show certificate if they have lessons
+         $('prevCertBox').classList.remove('hidden');
+      }
+    }
+  } catch(e) {}
+});
+
+async function saveCurrentAppState() {
+  const state = {
+    studentName: ($('studentName')?.value || '').trim(),
+    studentClass: ($('studentClass')?.value || '').trim(),
+    teacherName: ($('teacherName')?.value || '').trim(),
+    teacherCity: ($('teacherCity')?.value || '').trim(),
+    teacherSchool: ($('teacherSchool')?.value || '').trim(),
+    completedLessons: sessionCompletedLessons
+  };
+  try {
+    localStorage.setItem('whowants_history_v3', JSON.stringify(state));
+  } catch(e) {}
+}
+
+function updatePrevCertBox() {
+  const box = $('prevCertBox');
+  if (box) {
+    if (sessionCompletedLessons.length > 0) {
+      box.classList.remove('hidden');
+    } else {
+      box.classList.add('hidden');
+    }
+  }
+}
+
+// أداة مسح بيانات اللاعب الحالي والبدء من جديد (مع الحفاظ على بيانات المعلم)
+function resetPlayer() {
+  playSelectSound();
+  if(confirm("هل أنت متأكد من رغبتك في مسح بيانات وإنجازات اللاعب الحالي للبدء بلاعب جديد؟")) {
+    $('studentName').value = '';
+    $('studentClass').value = '';
+    sessionCompletedLessons = [];
+    saveCurrentAppState();
+    updatePrevCertBox();
+    $('studentName').focus();
+  }
+}
+
+function toggleUnitAccordion(unitNum) {
+  for (let i = 1; i <= 4; i++) {
+    const card = $('unitCard' + i);
+    if (card) {
+      if (i === unitNum) {
+        card.classList.toggle('open');
+      } else {
+        card.classList.remove('open');
+      }
+    }
+  }
+  playSelectSound();
+}
+
+function setLevel(lvl) {
+  gameLevel = lvl;
+  playSelectSound();
+}
+
+function toggleFullscreen() {
+  try {
+    if (!document.fullscreenElement) {
+      const docEl = document.documentElement;
+      if (docEl.requestFullscreen) docEl.requestFullscreen().catch(()=>{});
+      else if (docEl.webkitRequestFullscreen) docEl.webkitRequestFullscreen();
+      else if (docEl.msRequestFullscreen) docEl.msRequestFullscreen();
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen().catch(()=>{});
+    }
+  } catch(e){}
+}
+
+/* =====================================================================
+   STARTING A LESSON
+   ===================================================================== */
+function selectLesson(lessonKey) {
+  const name = $('studentName').value.trim();
+  if (!name) {
+    playWrongSound();
+    openModal(`
+      <div class="modal-icon no-print">⚠️</div>
+      <h2 class="modal-title no-print">تنبيه</h2>
+      <p class="modal-text no-print">الرجاء كتابة اسمك الثلاثي في خانة بيانات الطالب قبل بدء المراجعة لتسجيل شهادتك باسمك!</p>
+      <button class="btn-action btn-gold no-print" onclick="closeModal(); document.getElementById('studentName').focus();">حسناً، فهمت</button>
+    `);
+    return;
+  }
+
+  // نظام الذكاء التلقائي: تصفير الشهادة إذا تغير اسم اللاعب
+  try {
+    const localHist = localStorage.getItem('whowants_history_v3');
+    if (localHist) {
+      const state = JSON.parse(localHist);
+      if (state.studentName && state.studentName !== name) {
+        sessionCompletedLessons = []; // اسم جديد يعني لاعب جديد
+      }
+    }
+  } catch(e) {}
+
+  playSelectSound();
+  initAudio();
+  saveCurrentAppState();
+
+  currentLessonKey = lessonKey;
+  const bank = lessonBanks[lessonKey];
+  
+  if (!bank.questions || bank.questions.length === 0) {
+    openModal(`
+      <div class="modal-icon no-print">🚀</div>
+      <h2 class="modal-title no-print">أنت بطل!</h2>
+      <p class="modal-text no-print">الأسئلة الخاصة بهذا الدرس سيتم إضافتها قريباً، بانتظار تحديث المعلم.</p>
+      <button class="btn-action btn-gold no-print" onclick="closeModal()">حسناً</button>
+    `);
+    return;
+  }
+  
+  currentQuestions = bank.questions;
+  currentPrizes = bank.prizes;
+  currentMilestones = bank.milestones;
+
+  // Update Game Header Greeting
+  const isGirl = isFeminine(name);
+  $('greetingPrefix').textContent = isGirl ? 'مرحباً بمبرمجة المستقبل:' : 'مرحباً بمبرمج المستقبل:';
+  $('gameStudentName').textContent = name;
+
+  // Update Lesson Ribbon
+  $('ribbonUnitBadge').textContent = bank.unitNumber;
+  $('ribbonLessonTitle').textContent = bank.lessonTitle;
+
+  // Handle Beginner vs Advanced Timer UI
+  const timerWidget = $('timerWidget');
+  const pauseLifeline = $('lstop');
+  if (gameLevel === 'beginner') {
+    timerWidget.style.display = 'none';
+    if (pauseLifeline) pauseLifeline.style.display = 'none';
+  } else {
+    timerWidget.style.display = 'flex';
+    if (pauseLifeline) pauseLifeline.style.display = 'flex';
+  }
+
+  // Hide the standalone start page exit button when starting a game
+  const startExit = $('startExitBtn');
+  if(startExit) startExit.classList.add('hidden');
+  
+  // Hide next stage container initially
+  $('nextStageContainer').classList.add('hidden');
+  $('nextStageContainer').innerHTML = '';
+
+  $('start').classList.add('hidden');
+  $('game').classList.remove('hidden');
+
+  restartLesson();
+}
+
+function restartLesson() {
+  curQIndex = 0;
+  timerPausedByModal = false;
+  lifelinesUsed = { fifty: false, phone: false, audience: false, pause: false, bomb: false };
+  ['l50', 'lph', 'lau', 'lstop', 'lbomb'].forEach(id => {
+    const el = $(id);
+    if (el) el.disabled = false;
+  });
+  
+  lessonStartTime = Date.now(); // بدء حساب الوقت المستغرق
+  $('nextStageContainer').classList.add('hidden');
+  closeModal();
+  loadQuestion();
+}
+
+/* =====================================================================
+   QUESTION RENDERING & LOGIC
+   ===================================================================== */
+function loadQuestion() {
+  if (!currentQuestions || currentQuestions.length === 0 || !currentQuestions[curQIndex]) return;
+  isAnswered = false;
+  timerPausedByModal = false;
+  hiddenIndices = [];
+  const q = currentQuestions[curQIndex];
+
+  // Update question meta
+  const qnumText = $('qnumText');
+  if (qnumText) qnumText.textContent = `السؤال ${curQIndex + 1} من ${currentQuestions.length}`;
+  const qtext = $('qtext');
+  if (qtext) qtext.textContent = q.q;
+
+  // Re-trigger question box animation
+  const box = $('qbox');
+  if (box) {
+    box.style.animation = 'none';
+    box.offsetHeight; // trigger reflow
+    box.style.animation = '';
+  }
+
+  // Render Answers
+  const container = $('answersContainer');
+  if (container) {
+    const letters = ['أ', 'ب', 'ج', 'د'];
+    const isTrueFalse = q.a && q.a.length === 2;
+    container.className = isTrueFalse ? 'answers-grid two-options' : 'answers-grid';
+
+    container.innerHTML = (q.a || []).map((optText, i) => {
+      const letter = isTrueFalse ? (i === 0 ? '✓' : '✗') : letters[i];
+      return `
+        <button class="ans-btn" id="ansBtn${i}" style="animation: fadeIn 0.3s ease-out ${i * 0.08}s backwards" onclick="handleAnswer(${i})">
+          <span class="letter-badge">${letter}</span>
+          <span>${optText}</span>
+        </button>
+      `;
+    }).join('');
+  }
+
+  renderLadder();
+  startTimer();
+  updateLifelinesUI();
+}
+
+function renderLadder() {
+  const ladder = $('ladderList');
+  if (!ladder || !currentPrizes) return;
+  ladder.innerHTML = currentPrizes.map((p, i) => {
+    const isMs = currentMilestones && currentMilestones.includes(i);
+    const isPassed = i < curQIndex;
+    const isCur = i === curQIndex;
+    let cls = 'ladder-step';
+    if (isMs) cls += ' ms';
+    if (isPassed) cls += ' passed';
+    if (isCur) cls += ' cur';
+
+    return `
+      <li class="${cls}">
+        <span>${i + 1}</span>
+        <span>${p} نقطة</span>
+      </li>
+    `;
+  }).join('');
+}
+
+function getAnswerButtons() {
+  return [...document.querySelectorAll('.ans-btn')];
+}
+
+function updateLifelinesUI() {
+  const hasQ = currentQuestions && currentQuestions.length > 0;
+  const l50 = $('l50'); if (l50) l50.disabled = lifelinesUsed.fifty || isAnswered || !hasQ;
+  const lph = $('lph'); if (lph) lph.disabled = lifelinesUsed.phone || isAnswered || !hasQ;
+  const lau = $('lau'); if (lau) lau.disabled = lifelinesUsed.audience || isAnswered || !hasQ;
+  const lstop = $('lstop'); if (lstop) lstop.disabled = lifelinesUsed.pause || isAnswered || (gameLevel === 'beginner') || !hasQ;
+  const lbomb = $('lbomb'); if (lbomb) lbomb.disabled = lifelinesUsed.bomb || isAnswered || !hasQ;
+}
+
+/* =====================================================================
+   TIMER ENGINE
+   ===================================================================== */
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  if (gameLevel === 'beginner') {
+    const tNum = $('timerNum');
+    if (tNum) tNum.textContent = '∞';
+    const widget = $('timerWidget');
+    if (widget) {
+      widget.style.setProperty('--p', '100%');
+      widget.classList.remove('low');
+    }
+    return;
+  }
+
+  timeLeft = 30;
+  drawTimer();
+  runTimerInterval();
+}
+
+function runTimerInterval() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    drawTimer();
+    playTickSound();
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      handleTimeUp();
+    }
+  }, 1000);
+}
+
+function pauseTimerForModal() {
+  if (gameLevel === 'advanced' && timerInterval && !isAnswered) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerPausedByModal = true;
+  }
+}
+
+function resumeTimerAfterModal() {
+  if (timerPausedByModal && gameLevel === 'advanced' && !isAnswered && timeLeft > 0) {
+    timerPausedByModal = false;
+    runTimerInterval();
+  } else {
+    timerPausedByModal = false;
+  }
+}
+
+function drawTimer() {
+  const widget = $('timerWidget');
+  if (widget) {
+    const percent = (timeLeft / 30) * 100;
+    widget.style.setProperty('--p', `${percent}%`);
+    widget.classList.toggle('low', timeLeft <= 10);
+  }
+  const tNum = $('timerNum');
+  if (tNum) tNum.textContent = timeLeft;
+}
+
+function handleTimeUp() {
+  if (isAnswered || !currentQuestions || !currentQuestions[curQIndex]) return;
+  isAnswered = true;
+  updateLifelinesUI();
+  playWrongSound();
+
+  const btns = getAnswerButtons();
+  btns.forEach(b => b.disabled = true);
+  const correctIdx = currentQuestions[curQIndex].c;
+  if (btns[correctIdx]) btns[correctIdx].classList.add('correct');
+
+  setTimeout(() => {
+    handleGameOver(false, calculateGuaranteedPrize());
+  }, 1600);
+}
+
+function calculateGuaranteedPrize() {
+  let safe = "0";
+  if (!currentMilestones || !currentPrizes) return safe;
+  currentMilestones.forEach(m => {
+    if (curQIndex > m) { 
+      safe = currentPrizes[m];
+    }
+  });
+  return safe;
+}
+
+/* =====================================================================
+   ANSWER PROCESSING
+   ===================================================================== */
+function handleAnswer(choiceIdx) {
+  if (isAnswered || !currentQuestions || !currentQuestions[curQIndex]) return;
+  isAnswered = true;
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerPausedByModal = false;
+  updateLifelinesUI();
+  playSelectSound();
+
+  const btns = getAnswerButtons();
+  btns.forEach(b => b.disabled = true);
+  if (btns[choiceIdx]) btns[choiceIdx].classList.add('selected');
+
+  const correctIdx = currentQuestions[curQIndex].c;
+
+  // TV Suspense Delay
+  setTimeout(() => {
+    if (btns[choiceIdx]) btns[choiceIdx].classList.remove('selected');
+
+    if (choiceIdx === correctIdx) {
+      if (btns[choiceIdx]) btns[choiceIdx].classList.add('correct');
+      playCorrectSound();
+
+      setTimeout(() => {
+        if (curQIndex === currentQuestions.length - 1) {
+          // Reached the Million!
+          handleGameOver(true, currentPrizes[currentPrizes.length - 1]);
+        } else {
+          curQIndex++;
+          loadQuestion();
+        }
+      }, 1600);
+
+    } else {
+      if (btns[choiceIdx]) btns[choiceIdx].classList.add('wrong');
+      if (btns[correctIdx]) btns[correctIdx].classList.add('correct');
+      playWrongSound();
+
+      setTimeout(() => {
+        handleGameOver(false, calculateGuaranteedPrize());
+      }, 1800);
+    }
+  }, 1400);
+}
+
+/* =====================================================================
+   5 HELPER LIFELINES
+   ===================================================================== */
+function useFiftyFifty() {
+  if (lifelinesUsed.fifty || isAnswered || !currentQuestions || !currentQuestions[curQIndex]) return;
+  lifelinesUsed.fifty = true;
+  updateLifelinesUI();
+  playSelectSound();
+
+  const correctIdx = currentQuestions[curQIndex].c;
+  const totalOptions = (currentQuestions[curQIndex].a || []).length;
+  const wrongIndices = [];
+  for (let i = 0; i < totalOptions; i++) {
+    if (i !== correctIdx) wrongIndices.push(i);
+  }
+
+  // Shuffle wrong indices
+  wrongIndices.sort(() => Math.random() - 0.5);
+
+  const countToHide = totalOptions === 4 ? 2 : 1;
+  hiddenIndices = wrongIndices.slice(0, countToHide);
+
+  const btns = getAnswerButtons();
+  hiddenIndices.forEach(idx => {
+    if (btns[idx]) {
+      btns[idx].classList.add('gone');
+      btns[idx].disabled = true;
+    }
+  });
+}
+
+function usePhoneAFriend() {
+  if (lifelinesUsed.phone || isAnswered || !currentQuestions || !currentQuestions[curQIndex]) return;
+  lifelinesUsed.phone = true;
+  pauseTimerForModal();
+  updateLifelinesUI();
+  playSelectSound();
+
+  const q = currentQuestions[curQIndex];
+  if (!q || !q.a) return;
+  const isTF = q.a.length === 2;
+  const letters = ['أ', 'ب', 'ج', 'د'];
+  let friendChoice = q.c;
+
+  // 85% accuracy
+  if (Math.random() >= 0.85) {
+    const wrongAvailable = [];
+    for (let i = 0; i < q.a.length; i++) {
+      if (i !== q.c && !hiddenIndices.includes(i)) wrongAvailable.push(i);
+    }
+    if (wrongAvailable.length > 0) {
+      friendChoice = wrongAvailable[Math.floor(Math.random() * wrongAvailable.length)];
+    }
+  }
+
+  const confidence = Math.floor(Math.random() * 25) + 75; // 75% - 99%
+  const choiceLabel = isTF ? q.a[friendChoice] : `${letters[friendChoice]}: ${q.a[friendChoice]}`;
+
+  openModal(`
+    <div class="modal-icon no-print">📞</div>
+    <h2 class="modal-title no-print">اتصال بصديق</h2>
+    <p class="modal-text no-print" style="font-size: 18px; margin-bottom: 8px;">"أهلاً يا صديقي! راجعت كتاب المهارات الرقمية جيداً وأعتقد أن الحل هو..."</p>
+    <div class="title-gold no-print" style="font-size: 26px; margin: 12px 0;">${choiceLabel}</div>
+    <p class="no-print" style="color: var(--neon-cyan); font-weight: 700; margin-bottom: 24px;">نسبة ثقة الصديق بالإجابة: ${confidence}%</p>
+    <button class="btn-action btn-gold no-print" onclick="closeModal()">شكراً لك!</button>
+  `);
+}
+
+function useAudiencePoll() {
+  if (lifelinesUsed.audience || isAnswered || !currentQuestions || !currentQuestions[curQIndex]) return;
+  lifelinesUsed.audience = true;
+  pauseTimerForModal();
+  updateLifelinesUI();
+  playSelectSound();
+
+  const q = currentQuestions[curQIndex];
+  if (!q || !q.a) return;
+  const isTF = q.a.length === 2;
+  const letters = ['أ', 'ب', 'ج', 'د'];
+  const optsCount = q.a.length;
+  const correctIdx = q.c;
+
+  const votes = new Array(optsCount).fill(0);
+  const wrongEligible = [];
+  for (let i = 0; i < optsCount; i++) {
+    if (i !== correctIdx && !hiddenIndices.includes(i)) wrongEligible.push(i);
+  }
+
+  if (wrongEligible.length === 0) {
+    votes[correctIdx] = 100;
+  } else {
+    let remaining = 100;
+    // Correct answer gets high vote (48% - 77%)
+    votes[correctIdx] = Math.floor(Math.random() * 30) + 48;
+    remaining -= votes[correctIdx];
+
+    wrongEligible.forEach((idx, k) => {
+      if (k === wrongEligible.length - 1) {
+        votes[idx] = remaining;
+      } else {
+        const take = Math.floor(Math.random() * (remaining / (wrongEligible.length - k)));
+        votes[idx] = take;
+        remaining -= take;
+      }
+    });
+  }
+
+  const barsHtml = votes.map((pct, i) => {
+    const lbl = isTF ? (i === 0 ? 'صح' : 'خطأ') : letters[i];
+    return `
+      <div class="bar-col">
+        <span class="bar-val">${pct}%</span>
+        <div class="bar-fill" id="pollBar${i}" style="height: 0;" data-target="${pct}"></div>
+        <span class="bar-label">${lbl}</span>
+      </div>
+    `;
+  }).join('');
+
+  openModal(`
+    <div class="modal-icon no-print">👥</div>
+    <h2 class="modal-title no-print">استطلاع الجمهور</h2>
+    <p class="modal-text no-print">تصويت جمهور قاعة المهارات الرقمية:</p>
+    <div class="bars-container no-print">${barsHtml}</div>
+    <button class="btn-action btn-gold no-print" onclick="closeModal()">إغلاق ومتابعة الحل</button>
+  `);
+
+  setTimeout(() => {
+    votes.forEach((pct, i) => {
+      const bar = $('pollBar' + i);
+      if (bar) bar.style.height = `${pct * 1.5}px`;
+    });
+  }, 60);
+}
+
+function usePauseTimer() {
+  if (lifelinesUsed.pause || isAnswered || gameLevel === 'beginner' || !currentQuestions || !currentQuestions[curQIndex]) return;
+  lifelinesUsed.pause = true;
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerPausedByModal = false;
+  updateLifelinesUI();
+  playSelectSound();
+
+  const numEl = $('timerNum');
+  if (numEl) numEl.textContent = '⏸️';
+  openModal(`
+    <div class="modal-icon no-print">⏸️</div>
+    <h2 class="modal-title no-print">تم إيقاف المؤقت!</h2>
+    <p class="modal-text no-print">تم تجميد المؤقت لهذا السؤال فقط. خذ كامل وقتك للتفكير واختيار الإجابة الصحيحة براحة وهدوء.</p>
+    <button class="btn-action btn-gold no-print" onclick="closeModal()">متابعة التفكير</button>
+  `);
+}
+
+function useFazaaBomb() {
+  if (lifelinesUsed.bomb || isAnswered || !currentQuestions || !currentQuestions[curQIndex]) return;
+  lifelinesUsed.bomb = true;
+  updateLifelinesUI();
+  playBombSound();
+
+  const correctIdx = currentQuestions[curQIndex].c;
+  const btns = getAnswerButtons();
+
+  const gameSec = $('game');
+  if (gameSec) {
+    gameSec.style.animation = 'shake 0.6s ease-in-out';
+    setTimeout(() => { if (gameSec) gameSec.style.animation = ''; }, 650);
+  }
+
+  btns.forEach((b, idx) => {
+    if (idx !== correctIdx) {
+      b.classList.add('bomb-smoke');
+      setTimeout(() => {
+        b.classList.add('gone');
+        b.disabled = true;
+      }, 500);
+    }
+  });
+
+  setTimeout(() => {
+    handleAnswer(correctIdx);
+  }, 750);
+}
+
+/* =====================================================================
+   GAME OVER / CERTIFICATE ENGINE
+   ===================================================================== */
+function handleGameOver(won, prizePoints) {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerPausedByModal = false;
+
+  // حساب الوقت المستغرق
+  const elapsedTotalSeconds = Math.floor((Date.now() - lessonStartTime) / 1000);
+  const minutes = Math.floor(elapsedTotalSeconds / 60);
+  const seconds = elapsedTotalSeconds % 60;
+  const formattedTime = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+
+  const studentName = $('studentName').value.trim();
+  const studentClass = $('studentClass').value.trim() || 'الصف الرابع الابتدائي';
+  const isGirl = isFeminine(studentName);
+  const bank = lessonBanks[currentLessonKey];
+
+  // تسجيل الدرس في سجل الإنجازات إذا فاز اللاعب أو حصل على نقاط مضمونة من المحطات الآمنة
+  if (won || prizePoints !== "0") {
+    const existingIdx = sessionCompletedLessons.findIndex(item => item.lessonKey === currentLessonKey);
+    const entry = {
+      lessonKey: currentLessonKey,
+      lessonTitle: bank.lessonTitle,
+      unitTitle: bank.unitTitle,
+      points: prizePoints,
+      date: new Date().toLocaleDateString('ar-SA'),
+      time: formattedTime,
+      level: gameLevel === 'advanced' ? 'متقدم ⚡' : 'مبتدئ 🌱'
+    };
+
+    if (existingIdx >= 0) {
+      // تحديث السجل فقط إذا كانت النقاط الجديدة أعلى أو تساوي القديمة
+      const oldPts = parseInt(sessionCompletedLessons[existingIdx].points.replace(/,/g, ''));
+      const newPts = parseInt(prizePoints.replace(/,/g, ''));
+      if (newPts >= oldPts) {
+        sessionCompletedLessons[existingIdx] = entry;
+      }
+    } else {
+      sessionCompletedLessons.push(entry);
+    }
+    updatePrevCertBox();
+    saveCurrentAppState();
+  }
+
+  if (won) {
+    playFanfareSound();
+    
+    // Add Next Stage button to the main screen UI below questions
+    const nextStageContainer = $('nextStageContainer');
+    if (bank.nextLessonKey && lessonBanks[bank.nextLessonKey] && lessonBanks[bank.nextLessonKey].questions.length > 0) {
+      nextStageContainer.innerHTML = `
+        <button class="btn-action btn-success no-print" style="font-size: 22px; padding: 12px 40px; border-radius:15px; box-shadow: 0 0 20px rgba(16, 185, 129, 0.6);" onclick="goToNextLesson('${bank.nextLessonKey}')">
+          ▶ المرحلة التالية
+        </button>
+      `;
+      nextStageContainer.classList.remove('hidden');
+    }
+  }
+
+  // Build the Certificate Elements Ready for Print
+  preparePrintCertificate(studentName, studentClass, isGirl);
+
+  // Build Action Buttons for the Modal
+  let actionButtonsHtml = ``;
+
+  if (won) {
+    actionButtonsHtml += `
+      <button class="btn-action btn-print" onclick="triggerPrint()">
+        🖨️ طباعة الشهادة
+      </button>
+      <button class="btn-action btn-outline" onclick="previewCertificateModal()">
+        👁️ معاينة الشهادة
+      </button>
+    `;
+
+    let next = bank.nextLessonKey;
+    if (next && lessonBanks[next] && lessonBanks[next].questions && lessonBanks[next].questions.length > 0) {
+      actionButtonsHtml += `
+        <button class="btn-action btn-success" onclick="goToNextLesson('${next}')">
+          ▶ الدرس التالي
+        </button>
+      `;
+    }
+
+    actionButtonsHtml += `
+      <button class="btn-action btn-gold" onclick="exitToMainMenu()">
+        🏠 القائمة الرئيسية
+      </button>
+    `;
+  } else {
+    actionButtonsHtml += `
+      <button class="btn-action btn-gold" onclick="restartLesson()">
+        🔄 إعادة المحاولة
+      </button>
+    `;
+
+    if (sessionCompletedLessons.length > 0) {
+      actionButtonsHtml += `
+        <button class="btn-action btn-print" onclick="showSavedCertificate()">
+          🖨️ طباعة شهادة إنجازاتي السابقة
+        </button>
+      `;
+    }
+
+    actionButtonsHtml += `
+      <button class="btn-action btn-outline" onclick="exitToMainMenu()">
+        🏠 القائمة الرئيسية
+      </button>
+    `;
+  }
+
+  // Display Result Modal
+  let topMsg = '';
+  if (!won) {
+     let failTitleMsg = '';
+     if (prizePoints !== "0") {
+       failTitleMsg = isGirl
+         ? 'أحسنتِ! وصلتِ لمحطة آمنة وتم حفظ نقاطك، يمكنكِ طباعة شهادتك أو إعادة المحاولة للفوز بالمليون.'
+         : 'أحسنت! وصلت لمحطة آمنة وتم حفظ نقاطك، يمكنك طباعة شهادتك أو إعادة المحاولة للفوز بالمليون.';
+     } else {
+       failTitleMsg = isGirl
+         ? 'لا بأس، راجعي دروسك وحاولي مرة أخرى لتطبعي شهادتك.'
+         : 'لا بأس، راجع دروسك وحاول مرة أخرى لتطبع شهادتك.';
+     }
+     let failDescMsg = isGirl ? 'حاولي مرة أخرى لاجتياز هذا الدرس. نتيجتك الحالية:' : 'حاول مرة أخرى لاجتياز هذا الدرس. نتيجتك الحالية:';
+     
+     topMsg = `
+       <h2 class="game-over-title" style="color:var(--danger); margin:0 0 10px 0;">انتهت اللعبة في هذه المحاولة 😔</h2>
+       <p class="game-over-desc" style="color:var(--text-muted); margin-bottom:15px; font-size:18px;">${failDescMsg} ${prizePoints} نقطة<br><br>${failTitleMsg}</p>
+     `;
+  } else {
+     let successTitleMsg = isGirl ? 'أحسنتِ صنعاً! تتوج هذه الشهادة مبرمجة المستقبل:' : 'أحسنت صنعاً! تتوج هذه الشهادة مبرمج المستقبل:';
+     
+     topMsg = `
+       <div class="modal-icon">🏆</div>
+       <h2 class="game-over-title" style="color:var(--primary-gold);">شهادة تفوق ونجاح!</h2>
+       <p class="game-over-desc" style="color:var(--text-main); font-size:18px;">${successTitleMsg}</p>
+       <p class="game-over-title" style="color:var(--neon-cyan);font-size:32px; font-weight:bold; margin:15px 0; text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);">${studentName}</p>
+     `;
+  }
+
+  openModal(`
+    <div style="padding: 10px; max-height: 85vh; overflow-y: auto;">
+        <div class="no-print">
+            ${topMsg}
+        </div>
+        <div class="modal-actions no-print" style="margin-top:24px; display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+            ${actionButtonsHtml}
+        </div>
+    </div>
+  `);
+}
+
+/* =====================================================================
+   PREPARE CERTIFICATE DATA (Pagination System)
+   ===================================================================== */
+function preparePrintCertificate(studentName, studentClass, isGirl) {
+  const certContainer = document.getElementById('printableCertificate');
+  if (!certContainer) return;
+
+  const creditTeacherRaw = ($('creditTeacherName')?.textContent || '').trim();
+  const creditTeacherClean = creditTeacherRaw.replace(/^(تصميم\s*المعلمة?\s*:?|المعلمة?\s*:?)\s*/i, '').trim();
+  const teacherNameInput = ($('teacherName')?.value || '').trim() || creditTeacherClean;
+  const teacherCityInput = ($('teacherCity')?.value || '').trim();
+  const teacherSchoolInput = ($('teacherSchool')?.value || '').trim();
+
+  // حساب النقاط التراكمية
+  let totalPoints = 0;
+  if (sessionCompletedLessons.length > 0) {
+    totalPoints = sessionCompletedLessons.reduce((sum, lesson) => sum + parseInt(lesson.points.replace(/,/g, '')), 0);
+  }
+  const totalPointsFormatted = totalPoints.toLocaleString('en-US');
+
+  // تحضير النصوص الثابتة
+  const adminText = teacherCityInput ? `الإدارة العامة للتعليم بـ ${teacherCityInput}` : `إدارة التعليم بالرياض`;
+  let schoolText = 'مدرسة تحفيظ القرآن الابتدائية';
+  if (teacherSchoolInput) {
+    schoolText = /^مدرس[ةه]/i.test(teacherSchoolInput) ? teacherSchoolInput : `مدرسة ${teacherSchoolInput}`;
+  }
+
+  const dateText = `التاريخ: ${new Date().toLocaleDateString('ar-SA')}`;
+  const safeStudentName = studentName || 'طالب المستقبل';
+  const safeStudentClass = studentClass || 'الصف الرابع الابتدائي';
+
+  const isTeacherGirl = teacherNameInput ? isFeminine(teacherNameInput) : isGirl;
+  const teacherTitle = isTeacherGirl ? 'معلمة المادة:' : 'معلم المادة:';
+  const principalTitle = (isGirl || isTeacherGirl) ? 'قائدة المدرسة:' : 'قائد المدرسة:';
+  
+  const teacherWord = isTeacherGirl ? 'ومُعَلِّمَةُ' : 'ومُعَلِّمُ';
+  const introText = isGirl
+    ? `تَشْهَدُ إدارةُ المدرسةِ ${teacherWord} المادةِ بأنّ الطالبةَ المبدعة:`
+    : `تَشْهَدُ إدارةُ المدرسةِ ${teacherWord} المادةِ بأنّ الطالبَ المبدع:`;
+
+  const bodyText = isGirl
+    ? `قد اجتازت بتفوق وجدارة مراجعة المهارات الرقمية وحصلت على مجموع ${totalPointsFormatted} نقطة نظير تميزها وإتقانها لمفاهيم المنهج.`
+    : `قد اجتاز بتفوق وجدارة مراجعة المهارات الرقمية وحصل على مجموع ${totalPointsFormatted} نقطة نظير تميزه وإتقانه لمفاهيم المنهج.`;
+
+  const safeTeacherName = teacherNameInput || '________________';
+  const studentLabelPage2 = isGirl ? 'اسم الطالبة:' : 'اسم الطالب:';
+
+  certContainer.innerHTML = '';
+
+  // --- بناء الصفحة الأولى: الشهادة الرئيسية ---
+  const page1Html = `
+    <div class="cert-page">
+      <div class="cert-inner-wrapper">
+        <div class="cert-header-grid">
+          <div class="cert-header-right">
+            <div>المملكة العربية السعودية</div>
+            <div>وزارة التعليم</div>
+            <div>${adminText}</div>
+          </div>
+          <div class="cert-header-center"></div>
+          <div class="cert-header-left">
+            <div>${schoolText}</div>
+            <div>المادة: المهارات الرقمية</div>
+            <div>${dateText}</div>
+          </div>
+        </div>
+
+        <div class="cert-body" style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+          <div class="emblem" style="font-size: 38px; margin-bottom: 2px;">🏆</div>
+          <h2 class="cert-main-title">شهادة تفوق ونجاح</h2>
+          <div style="font-size: 15px; font-weight: 700; color: #475569; margin-bottom: 20px;">مسابقة من يربح المليون التعليمية</div>
+
+          <p class="cert-recipient-intro">${introText}</p>
+          <div class="cert-student-name">${safeStudentName}</div>
+          <div class="cert-class-tag">${safeStudentClass}</div>
+          <p class="cert-details-text">${bodyText}</p>
+        </div>
+
+        <div class="cert-footer-grid">
+          <div class="cert-signature-box">
+            <div>${teacherTitle}</div>
+            <div style="color: #92400e; font-size: 18px; margin-top: 4px;">${safeTeacherName}</div>
+          </div>
+          <div class="cert-signature-box">
+            <div class="cert-stamp">ختم التميز<br>${totalPointsFormatted}</div>
+          </div>
+          <div class="cert-signature-box">
+            <div style="color: #475569; font-size: 18px;">${principalTitle}</div>
+            <div style="min-height: 25px;"></div> 
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // --- بناء الصفحة الثانية وما بعدها: سجل الإنجازات ---
+  let pagesHtml = '';
+  const lessonsToRender = sessionCompletedLessons;
+  const CHUNK_SIZE = 12; // زيادة عدد الدروس في الصفحة لاستغلال المساحة المتاحة
+  const chunks = [];
+  
+  for (let i = 0; i < lessonsToRender.length; i += CHUNK_SIZE) {
+      chunks.push(lessonsToRender.slice(i, i + CHUNK_SIZE));
+  }
+  
+  chunks.forEach((chunk, pageIndex) => {
+    pagesHtml += `
+      <div class="cert-page">
+        <div class="cert-inner-wrapper">
+          <div class="cert-header-grid">
+            <div class="cert-header-right">
+              <div>المملكة العربية السعودية</div>
+              <div>وزارة التعليم</div>
+              <div>${adminText}</div>
+            </div>
+            <div class="cert-header-center"></div>
+            <div class="cert-header-left">
+              <div>${schoolText}</div>
+              <div>المادة: المهارات الرقمية</div>
+              <div>${dateText}</div>
+            </div>
+          </div>
+          
+          <div class="cert-body" style="padding-top: 10px;">
+            <h2 class="cert-main-title" style="font-size: 22px; margin-bottom: 20px; text-align: center;">سِجِلُّ الإنجازاتِ المجتازةِ ${(chunks.length > 1 ? `(صفحة ${pageIndex + 1})` : '')}</h2>
+            <div style="font-size: 17px; font-weight: 700; color: #334155; margin-bottom: 12px; text-align: center;">${studentLabelPage2} ${safeStudentName}</div>
+            
+            <table class="cert-lessons-table">
+              <thead>
+                <tr>
+                  <th style="width: 6%;">#</th>
+                  <th style="width: 60%; text-align: right; padding-right: 15px;">الوحدة والدرس</th>
+                  <th style="width: 12%;">المستوى</th>
+                  <th style="width: 10%;">الوقت</th>
+                  <th style="width: 12%;">النقاط</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${chunk.map((item, idx) => `
+                  <tr>
+                    <td>${(pageIndex * CHUNK_SIZE) + idx + 1}</td>
+                    <td style="text-align: right; padding-right: 15px;">${item.unitTitle} - ${item.lessonTitle}</td>
+                    <td style="font-weight: bold; color: ${item.level.includes('متقدم') ? '#10b981' : '#64748b'};">${item.level}</td>
+                    <td dir="ltr" style="font-weight: bold;">${item.time}</td>
+                    <td style="font-weight: 900; color: #92400e;">${item.points}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  // حقن الصفحات في الحاوية الرئيسية للطباعة (الصفحة الأولى ثم صفحات الجدول)
+  certContainer.innerHTML = page1Html + pagesHtml;
+}
+
+/* =====================================================================
+   PRINT TRIGGER
+   ===================================================================== */
+function triggerPrint() {
+  playSelectSound();
+  window.print();
+}
+
+function previewCertificateModal() {
+  playSelectSound();
+  const printElem = document.getElementById('printableCertificate');
+  if (!printElem) return;
+
+  const bank = lessonBanks[currentLessonKey];
+  let nextBtnHtml = '';
+  if (bank && bank.nextLessonKey && lessonBanks[bank.nextLessonKey] && lessonBanks[bank.nextLessonKey].questions.length > 0) {
+    nextBtnHtml = `
+      <button class="btn-action btn-success no-print" onclick="goToNextLesson('${bank.nextLessonKey}')">
+        ▶ الدرس التالي
+      </button>
+    `;
+  }
+
+  openModal(`
+    <div style="padding: 10px; max-height: 85vh; overflow-y: auto;">
+        <h2 class="modal-title no-print">معاينة الشهادة المعتمدة</h2>
+        
+        <div class="cert-preview-card no-print">
+          ${printElem.innerHTML}
+        </div>
+        
+        <div class="actions-cluster no-print" style="margin-top:24px; display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+          <button class="btn-action btn-print" onclick="triggerPrint()">
+            🖨️ طباعة الشهادة الآن
+          </button>
+          ${nextBtnHtml}
+          <button class="btn-action btn-gold" onclick="exitToMainMenu()">
+            🏠 القائمة الرئيسية
+          </button>
+          <button class="btn-action btn-outline" onclick="closeModal()">
+            ❌ إغلاق والعودة للدرس
+          </button>
+        </div>
+    </div>
+  `);
+}
+
+function showSavedCertificate() {
+  playSelectSound();
+  
+  // تصفير الشهادة إذا تغير اسم اللاعب عند عرض الشهادة السابقة
+  const studentName = ($('studentName')?.value || '').trim();
+  try {
+    const localHist = localStorage.getItem('whowants_history_v3');
+    if (localHist) {
+      const state = JSON.parse(localHist);
+      if (state.studentName && state.studentName !== studentName && studentName !== '') {
+        alert("لقد قمت بتغيير اسم اللاعب، لا يمكن عرض شهادة سابقة بهذا الاسم. يرجى لعب درس واحد على الأقل لإنشاء شهادة جديدة.");
+        sessionCompletedLessons = []; 
+        updatePrevCertBox();
+        return;
+      }
+    }
+  } catch(e) {}
+  
+  const studentClass = ($('studentClass')?.value || '').trim() || 'الصف الرابع الابتدائي';
+  const nameToUse = studentName || 'طالب المستقبل';
+  const isGirl = isFeminine(nameToUse);
+
+  preparePrintCertificate(nameToUse, studentClass, isGirl);
+  
+  const printElem = document.getElementById('printableCertificate');
+  if (!printElem) return;
+
+  openModal(`
+    <div style="padding: 10px; max-height: 85vh; overflow-y: auto;">
+        <h2 class="modal-title no-print">معاينة الشهادة المعتمدة</h2>
+        
+        <div class="cert-preview-card no-print">
+          ${printElem.innerHTML}
+        </div>
+        
+        <div class="actions-cluster no-print" style="margin-top:24px; display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+          <button class="btn-action btn-print" onclick="triggerPrint()">
+            🖨️ طباعة الشهادة الآن
+          </button>
+          <button class="btn-action btn-gold" onclick="closeModal()">
+            ❌ إغلاق
+          </button>
+        </div>
+    </div>
+  `);
+}
+
+/* =====================================================================
+   NAVIGATION & CONTROL HELPERS
+   ===================================================================== */
+function goToNextLesson(nextKey) {
+  playSelectSound();
+  closeModal();
+  selectLesson(nextKey);
+}
+
+function confirmExitGame() {
+  playSelectSound();
+  openModal(`
+    <div class="no-print">
+      <div class="modal-icon">🏠</div>
+      <h2 class="modal-title">العودة لقائمة الدروس</h2>
+      <p class="modal-text">هل تريد بالتأكيد مغادرة جلسة اللعب الحالية والعودة لشاشة اختيار الدروس؟</p>
+      <div class="actions-cluster">
+        <button class="btn-action btn-gold" onclick="exitToMainMenu()">
+          نعم، العودة للرئيسية
+        </button>
+        <button class="btn-action btn-outline" onclick="closeModal()">
+          إلغاء ومتابعة اللعب
+        </button>
+      </div>
+    </div>
+  `);
+}
+
+function exitApplication() {
+  playSelectSound();
+  openModal(`
+    <div class="no-print">
+      <div class="modal-icon">🚪</div>
+      <h2 class="modal-title">خروج من اللعبة</h2>
+      <p class="modal-text">هل أنت متأكد أنك تريد الخروج من اللعبة نهائياً؟</p>
+      <div class="actions-cluster">
+        <button class="btn-action btn-danger-outline" style="background:var(--danger); color:#fff !important;" onclick="window.close(); document.body.innerHTML='<div style=\\'display:flex; height:100vh; align-items:center; justify-content:center; flex-direction:column;\\'><h1 class=\\'title-gold\\'>إلى اللقاء!</h1><p style=\\'color:var(--text-muted)\\'>تم إغلاق اللعبة بنجاح.</p></div>';">نعم، خروج</button>
+        <button class="btn-action btn-outline" onclick="closeModal()">إلغاء</button>
+      </div>
+    </div>
+  `);
+}
+
+function exitToMainMenu() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerPausedByModal = false;
+  closeModal();
+  
+  const startExit = $('startExitBtn');
+  if(startExit) startExit.classList.remove('hidden');
+  
+  $('game').classList.add('hidden');
+  $('start').classList.remove('hidden');
+  updatePrevCertBox();
+  playSelectSound();
+}
+
+function confirmRestartLesson() {
+  playSelectSound();
+  openModal(`
+    <div class="no-print">
+      <div class="modal-icon">🔄</div>
+      <h2 class="modal-title">إعادة محاولة الدرس</h2>
+      <p class="modal-text">هل تريد بدء أسئلة هذا الدرس من البداية وتجديد وسائل المساعدة؟</p>
+      <div class="actions-cluster">
+        <button class="btn-action btn-gold" onclick="restartLesson()">
+          نعم، أعد الدرس
+        </button>
+        <button class="btn-action btn-outline" onclick="closeModal()">
+          إلغاء
+        </button>
+      </div>
+    </div>
+  `);
+}
+
+/* =====================================================================
+   GENERIC MODAL HELPERS
+   ===================================================================== */
+function openModal(htmlContent) {
+  const modalBox = $('modalBox');
+  const modalOverlay = $('gameModal');
+  if (modalBox && modalOverlay) {
+    modalBox.innerHTML = htmlContent;
+    modalOverlay.classList.remove('hidden');
+  }
+}
+
+function closeModal() {
+  const modalOverlay = $('gameModal');
+  if (modalOverlay) {
+    modalOverlay.classList.add('hidden');
+    // تنظيف النافذة بعد الإخفاء لتجنب التضارب
+    const modalBox = $('modalBox');
+    if (modalBox) modalBox.innerHTML = '';
+  }
+  resumeTimerAfterModal();
+  playSelectSound();
+}
+</script>
+</body>
+</html>
